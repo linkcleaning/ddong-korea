@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-11-21T01:19:22.390Z",
+ "generatedAt": "2026-11-22T00:36:37.155Z",
  "referenceDate": "2026-12-11",
- "count": 52080,
+ "count": 52085,
  "regions": [
   {
    "slug": "seoul",
@@ -143,7 +143,7 @@
   {
    "slug": "jeonnam-gwangju",
    "name": "전남광주",
-   "count": 5179,
+   "count": 5180,
    "districts": [
     "강진군",
     "고흥군",
@@ -397,7 +397,7 @@
   {
    "slug": "jeonbuk",
    "name": "전북",
-   "count": 2685,
+   "count": 2687,
    "districts": [
     "고창군",
     "군산시",
@@ -422,14 +422,14 @@
    ],
    "center": [
     35.82094,
-    127.039167
+    127.039261
    ],
    "file": "toilets-jeonbuk.json"
   },
   {
    "slug": "gyeongbuk",
    "name": "경북",
-   "count": 4876,
+   "count": 4878,
    "districts": [
     "경산시",
     "경주시",
@@ -461,8 +461,8 @@
     130.90271
    ],
    "center": [
-    36.346506,
-    128.747483
+    36.346633,
+    128.74756
    ],
    "file": "toilets-gyeongbuk.json"
   },
