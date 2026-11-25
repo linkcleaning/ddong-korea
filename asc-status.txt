@@ -1,0 +1,2 @@
+번들 ID com.linkdole.baldojang: 새로 등록 (201) 
+App Store Connect 앱: 없음 → 나의 앱 → + → 신규 앱에서 이 번들 ID로 만들어야 업로드돼요

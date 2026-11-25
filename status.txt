@@ -1,0 +1,5 @@
+앱: 발도장 (com.linkdole.baldojang) 버전 1.0.0 빌드 1003
+결과: success
+업로드 요청: 1 / 앱 있음: 0
+실행 번호: 3 / 커밋: c9e32af34ec74997628dc678635e2e1e4c242394
+Wed Nov 25 05:19:04 UTC 2026
