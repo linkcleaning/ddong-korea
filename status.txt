@@ -1,0 +1,4 @@
+앱: 발도장 (com.linkdole.baldojang) 버전 1.0.0 / versionCode 1004
+결과: success
+실행 번호: 4 / 커밋: c9e32af34ec74997628dc678635e2e1e4c242394
+Wed Nov 25 05:00:10 UTC 2026
