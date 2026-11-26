@@ -10,16 +10,44 @@
       "whatsNew": "앱 이름이 '장실'로 바뀌었어요. 급할 때 '장실'만 기억하세요!\n내 위치에서 가장 가까운 공중화장실을 바로 찾고, 카카오맵·네이버지도로 길안내까지 한 번에.",
       "keywords": "화장실,공중화장실,화장실찾기,근처화장실,개방화장실,장애인화장실,기저귀교환대,24시간화장실,급똥,여행,제주,서울,부산,빼기",
       "promotionalText": "급할 땐 장실! 내 주변 가장 가까운 공중화장실을 바로 찾아 드려요."
+    },
+    "en-US": {
+      "whatsNew": "New name: Jangsil (\"restroom\" in Korean slang).\nFind the nearest public restroom from where you are and get walking directions in one tap."
+    },
+    "ja": {
+      "whatsNew": "アプリ名が「Jangsil(チャンシル)」に変わりました。\n現在地からいちばん近い公衆トイレをすぐに探して、道案内までワンタップで。"
+    },
+    "zh-Hans": {
+      "whatsNew": "应用名称更改为 Jangsil。\n一键找到离你最近的公共厕所，并直接导航。"
+    },
+    "zh-Hant": {
+      "whatsNew": "應用名稱更改為 Jangsil。\n一鍵找到離你最近的公共廁所，並直接導航。"
     }
   },
   "screenshots_dir": "",
   "screenshots_locale": "ko",
   "display_type": "APP_IPHONE_67",
-  "try": 2,
+  "try": 3,
   "appInfo": {
     "ko": {
       "name": "장실 - 내 주변 공중화장실 찾기",
       "subtitle": "급할 때 가장 가까운 화장실 길안내"
+    },
+    "en-US": {
+      "name": "Jangsil - Korea Toilet Finder",
+      "subtitle": "Nearest public restroom nearby"
+    },
+    "ja": {
+      "name": "Jangsil - 韓国 公衆トイレ検索",
+      "subtitle": "近くの公衆トイレをすぐ案内"
+    },
+    "zh-Hans": {
+      "name": "Jangsil - 韩国公共厕所查找",
+      "subtitle": "快速找到附近的公共厕所"
+    },
+    "zh-Hant": {
+      "name": "Jangsil - 韓國公共廁所查找",
+      "subtitle": "快速找到附近的公共廁所"
     }
   }
 }
