@@ -2,16 +2,24 @@
   "_설명": "App Store Connect 새 버전을 제출 직전까지 준비 (제출은 안 함). 바꿔서 올리면 실행돼요.",
   "repo": "linkcleaning/ddong-korea",
   "app_id": "6822303047",
-  "version": "1.0.2",
-  "build": 8,
+  "version": "1.0.3",
+  "build": 10,
   "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
-      "whatsNew": "이제 앱을 켤 때마다 위치를 묻지 않아요. 처음 한 번만 허용하면 바로 내 주변 가장 가까운 화장실을 보여 드려요.\n앱 이름이 '빼기'로 바뀌었어요."
+      "whatsNew": "앱 이름이 '장실'로 바뀌었어요. 급할 때 '장실'만 기억하세요!\n내 위치에서 가장 가까운 공중화장실을 바로 찾고, 카카오맵·네이버지도로 길안내까지 한 번에.",
+      "keywords": "화장실,공중화장실,화장실찾기,근처화장실,개방화장실,장애인화장실,기저귀교환대,24시간화장실,급똥,여행,제주,서울,부산,빼기",
+      "promotionalText": "급할 땐 장실! 내 주변 가장 가까운 공중화장실을 바로 찾아 드려요."
     }
   },
   "screenshots_dir": "",
   "screenshots_locale": "ko",
   "display_type": "APP_IPHONE_67",
-  "try": 1
+  "try": 2,
+  "appInfo": {
+    "ko": {
+      "name": "장실 - 내 주변 공중화장실 찾기",
+      "subtitle": "급할 때 가장 가까운 화장실 길안내"
+    }
+  }
 }
