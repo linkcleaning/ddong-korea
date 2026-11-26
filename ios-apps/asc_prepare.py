@@ -115,12 +115,16 @@ def main():
             log(locale, '언어 새로 만들고 문구 넣음')
 
         # 4) 스크린샷
-        folder = CFG.get('screenshots_dir')
-        if locale == CFG.get('screenshots_locale') and folder and os.path.isdir(folder):
-            try:
-                upload_shots(locid, folder)
-            except Exception as e:
-                log('스크린샷 바꾸기 실패(기존 것 유지):', str(e)[:600])
+        jobs = CFG.get('shots') or ([{'dir': CFG.get('screenshots_dir'), 'type': CFG.get('display_type', 'APP_IPHONE_67')}] if CFG.get('screenshots_dir') else [])
+        if locale == CFG.get('screenshots_locale'):
+            for job in jobs:
+                folder = job.get('dir')
+                if not (folder and os.path.isdir(folder)):
+                    log('스크린샷 폴더 없음:', folder); continue
+                try:
+                    upload_shots(locid, folder, job.get('type'))
+                except Exception as e:
+                    log('스크린샷 바꾸기 실패(기존 것 유지):', job.get('type'), str(e)[:600])
 
 
 def set_app_info():
@@ -147,11 +151,11 @@ def set_app_info():
             call('POST', '/appInfoLocalizations', data=json.dumps(body))
             log(locale, '앱 이름·부제 새로 넣음:', attrs)
 
-def upload_shots(locid, folder):
+def upload_shots(locid, folder, target_type=None):
     files = sorted(f for f in os.listdir(folder) if f.endswith('.png'))
     sets = call('GET', f'/appStoreVersionLocalizations/{locid}/appScreenshotSets')['data']
     log('스크린샷 묶음:', [s['attributes']['screenshotDisplayType'] for s in sets])
-    target_type = CFG.get('display_type', 'APP_IPHONE_67')
+    target_type = target_type or CFG.get('display_type', 'APP_IPHONE_67')
     st = next((s for s in sets if s['attributes']['screenshotDisplayType'] == target_type), None)
     if not st:
         body = {'data': {'type': 'appScreenshotSets', 'attributes': {'screenshotDisplayType': target_type},
