@@ -1,6 +1,6 @@
 {
-  "name": "빼기 · 전국 공중화장실",
-  "short_name": "빼기",
+  "name": "장실 · 전국 공중화장실",
+  "short_name": "장실",
   "description": "전국 공중화장실 찾기 — 공공데이터 기반",
   "start_url": "./",
   "scope": "./",

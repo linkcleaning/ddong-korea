@@ -123,6 +123,30 @@ def main():
                 log('스크린샷 바꾸기 실패(기존 것 유지):', str(e)[:600])
 
 
+def set_app_info():
+    """앱 이름·부제(appInfo) 바꾸기 — prepare.json 의 "appInfo": {"ko": {"name": "...", "subtitle": "..."}}"""
+    want = CFG.get('appInfo') or {}
+    if not want:
+        return
+    infos = call('GET', f"/apps/{CFG['app_id']}/appInfos")['data']
+    for i in infos:
+        log('앱 정보 상태:', i['attributes'].get('appStoreState') or i['attributes'].get('state'))
+    info = next((i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')), None)
+    if not info:
+        log('편집할 수 있는 앱 정보가 없음 — 새 버전을 먼저 만들어야 함')
+        return
+    locs = call('GET', f"/appInfos/{info['id']}/appInfoLocalizations")['data']
+    for locale, attrs in want.items():
+        attrs = {k: v for k, v in attrs.items() if v}
+        loc = next((x for x in locs if x['attributes']['locale'] == locale), None)
+        if loc:
+            call('PATCH', f"/appInfoLocalizations/{loc['id']}", data=json.dumps({'data': {'type': 'appInfoLocalizations', 'id': loc['id'], 'attributes': attrs}}))
+            log(locale, '앱 이름·부제 바꿈:', attrs)
+        else:
+            body = {'data': {'type': 'appInfoLocalizations', 'attributes': {'locale': locale, **attrs}, 'relationships': {'appInfo': {'data': {'type': 'appInfos', 'id': info['id']}}}}}
+            call('POST', '/appInfoLocalizations', data=json.dumps(body))
+            log(locale, '앱 이름·부제 새로 넣음:', attrs)
+
 def upload_shots(locid, folder):
     files = sorted(f for f in os.listdir(folder) if f.endswith('.png'))
     sets = call('GET', f'/appStoreVersionLocalizations/{locid}/appScreenshotSets')['data']
@@ -165,6 +189,10 @@ if __name__ == '__main__':
     ok = True
     try:
         main()
+        try:
+            set_app_info()
+        except Exception as e:
+            log('앱 이름·부제 바꾸기 실패:', str(e)[:800])
         log('✅ 준비 완료 — App Store Connect에서 [심사에 추가/제출]만 누르면 돼요 (제출은 하지 않았어요)')
     except Exception as e:
         ok = False

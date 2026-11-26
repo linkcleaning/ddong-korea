@@ -9,8 +9,8 @@ const IS_IOS_APP = /PWAShell/.test(navigator.userAgent) || /(?:^|;\s*)app-platfo
 const IS_IOS = IS_IOS_APP || /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const CLEAN = IS_IOS_APP;
 const PIN = CLEAN ? PIN_HTML_CLEAN : PIN_HTML;
-const APP_NAME = "빼기"; // 앱 이름은 구글·아이폰·웹 모두 '빼기' (똥글이 캐릭터·소리는 아이폰 앱에서만 숨김)
-const iosName = () => (state.lang === "ko" ? "빼기" : "Bbaegi"); // 앱 이름 (한국어 외에는 영문)
+const APP_NAME = "장실"; // 앱 이름은 구글·아이폰·웹 모두 '장실' (똥글이 캐릭터·소리는 아이폰 앱에서만 숨김)
+const iosName = () => (state.lang === "ko" ? "장실" : "Jangsil"); // 앱 이름 (한국어 외에는 영문)
 if (CLEAN) document.documentElement.classList.add("ios-app");
 
 // ---------- 상태 ----------
@@ -181,10 +181,10 @@ const STORE_REVIEW = {
   android: "market://details?id=com.linkdole.ddong",
 };
 const RV = {
-  ko: { title: "빼기가 도움이 되셨나요?", body: "별점 하나가 다른 분들이 빼기를 찾는 데 큰 힘이 돼요.", go: "별점 남기기", later: "다음에", rateTitle: "별점으로 응원하기", rateBody: "빼기가 쓸 만했다면 스토어에 별점과 한 줄 후기를 남겨 주세요." },
-  en: { title: "Has Bbaegi helped you?", body: "A quick rating helps other people find Bbaegi.", go: "Rate the app", later: "Not now", rateTitle: "Rate Bbaegi", rateBody: "If Bbaegi was useful, please leave a rating and a short review in the store." },
-  zh: { title: "Bbaegi 对您有帮助吗？", body: "您的评分能帮助更多人找到 Bbaegi。", go: "去评分", later: "以后再说", rateTitle: "为 Bbaegi 评分", rateBody: "如果觉得好用，请在商店留下评分和简短评价。" },
-  ja: { title: "Bbaegi はお役に立ちましたか？", body: "評価をいただくと、ほかの方が Bbaegi を見つけやすくなります。", go: "評価する", later: "あとで", rateTitle: "Bbaegi を評価", rateBody: "便利だと感じたら、ストアで評価と短いレビューをお願いします。" },
+  ko: { title: "장실이 도움이 되셨나요?", body: "별점 하나가 다른 분들이 장실을 찾는 데 큰 힘이 돼요.", go: "별점 남기기", later: "다음에", rateTitle: "별점으로 응원하기", rateBody: "장실이 쓸 만했다면 스토어에 별점과 한 줄 후기를 남겨 주세요." },
+  en: { title: "Has Jangsil helped you?", body: "A quick rating helps other people find Jangsil.", go: "Rate the app", later: "Not now", rateTitle: "Rate Jangsil", rateBody: "If Jangsil was useful, please leave a rating and a short review in the store." },
+  zh: { title: "Jangsil 对您有帮助吗？", body: "您的评分能帮助更多人找到 Jangsil。", go: "去评分", later: "以后再说", rateTitle: "为 Jangsil 评分", rateBody: "如果觉得好用，请在商店留下评分和简短评价。" },
+  ja: { title: "Jangsil はお役に立ちましたか？", body: "評価をいただくと、ほかの方が Jangsil を見つけやすくなります。", go: "評価する", later: "あとで", rateTitle: "Jangsil を評価", rateBody: "便利だと感じたら、ストアで評価と短いレビューをお願いします。" },
 };
 const rv = (k) => (RV[state.lang] || RV.ko)[k];
 const review = {
