@@ -1,0 +1,36 @@
+기존 버전: 1.0.4 PREPARE_FOR_SUBMISSION
+기존 버전: 1.0.3 READY_FOR_SALE
+기존 버전: 1.0.2 READY_FOR_SALE
+기존 버전: 1.0.0 READY_FOR_SALE
+빌드 11 상태: VALID
+빌드 11 를 버전 1.0.4 에 붙임
+언어: ja
+언어: en-US
+언어: zh-Hant
+언어: zh-Hans
+언어: ko
+ko 문구 넣음: whatsNew, keywords, promotionalText, description
+스크린샷 묶음: ['APP_IPHONE_61', 'APP_IPHONE_67']
+자리가 모자라 옛 스크린샷 10 장 먼저 지움
+스크린샷 올림: 장실_1.png
+스크린샷 올림: 장실_2.png
+스크린샷 올림: 장실_3.png
+스크린샷 올림: 장실_4.png
+스크린샷 올림: 장실_5.png
+스크린샷 올림: 장실_6.png
+스크린샷 묶음: ['APP_IPHONE_61', 'APP_IPHONE_67']
+자리가 모자라 옛 스크린샷 6 장 먼저 지움
+스크린샷 올림: 장실_1.png
+스크린샷 올림: 장실_2.png
+스크린샷 올림: 장실_3.png
+스크린샷 올림: 장실_4.png
+스크린샷 올림: 장실_5.png
+스크린샷 올림: 장실_6.png
+앱 정보 상태: READY_FOR_SALE
+앱 정보 상태: PREPARE_FOR_SUBMISSION
+ko 앱 이름·부제 바꿈: {'name': '장실 - 내 주변 공중화장실 찾기', 'subtitle': '급할 때 가장 가까운 화장실 길안내'}
+en-US 앱 이름·부제 바꿈: {'name': 'Jangsil - Korea Toilet Finder', 'subtitle': 'Nearest public restroom nearby'}
+ja 앱 이름·부제 바꿈: {'name': 'Jangsil - 韓国 公衆トイレ検索', 'subtitle': '近くの公衆トイレをすぐ案内'}
+zh-Hans 앱 이름·부제 바꿈: {'name': 'Jangsil - 韩国公共厕所查找', 'subtitle': '快速找到附近的公共厕所'}
+zh-Hant 앱 이름·부제 바꿈: {'name': 'Jangsil - 韓國公共廁所查找', 'subtitle': '快速找到附近的公共廁所'}
+✅ 준비 완료 — App Store Connect에서 [심사에 추가/제출]만 누르면 돼요 (제출은 하지 않았어요)
