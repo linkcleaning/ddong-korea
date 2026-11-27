@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-11-26T02:54:23.129Z",
+ "generatedAt": "2026-11-27T02:54:48.166Z",
  "referenceDate": "2026-12-11",
- "count": 52085,
+ "count": 52086,
  "regions": [
   {
    "slug": "seoul",
@@ -53,7 +53,7 @@
   {
    "slug": "busan",
    "name": "부산",
-   "count": 2536,
+   "count": 2535,
    "districts": [
     "강서구",
     "금정구",
@@ -335,7 +335,7 @@
   {
    "slug": "chungbuk",
    "name": "충북",
-   "count": 2007,
+   "count": 2009,
    "districts": [
     "괴산군",
     "단양군",
@@ -356,8 +356,8 @@
     128.513363
    ],
    "center": [
-    36.833411,
-    127.802815
+    36.831822,
+    127.802708
    ],
    "file": "toilets-chungbuk.json"
   },
