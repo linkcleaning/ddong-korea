@@ -163,6 +163,11 @@ def upload_shots(locid, folder, target_type=None):
         st = call('POST', '/appScreenshotSets', data=json.dumps(body))['data']
         log('스크린샷 묶음 새로 만듦:', target_type)
     old = call('GET', f"/appScreenshotSets/{st['id']}/appScreenshots")['data']
+    if len(old) + len(files) > 10:  # 한 묶음 최대 10장 — 넘치면 옛 것을 먼저 지움
+        for o in old:
+            call('DELETE', f"/appScreenshots/{o['id']}")
+        log('자리가 모자라 옛 스크린샷', len(old), '장 먼저 지움')
+        old = []
     new_ids = []
     for f in files:
         p = os.path.join(folder, f)
