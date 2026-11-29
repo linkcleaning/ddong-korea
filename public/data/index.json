@@ -3,14 +3,14 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-11-28T02:39:37.786Z",
+ "generatedAt": "2026-11-29T01:22:38.258Z",
  "referenceDate": "2026-12-11",
- "count": 52093,
+ "count": 52099,
  "regions": [
   {
    "slug": "seoul",
    "name": "서울",
-   "count": 5555,
+   "count": 5556,
    "districts": [
     "강남구",
     "강동구",
@@ -46,7 +46,7 @@
    ],
    "center": [
     37.541576,
-    127.000173
+    127.000269
    ],
    "file": "toilets-seoul.json"
   },
@@ -143,7 +143,7 @@
   {
    "slug": "jeonnam-gwangju",
    "name": "전남광주",
-   "count": 5180,
+   "count": 5181,
    "districts": [
     "강진군",
     "고흥군",
@@ -251,7 +251,7 @@
   {
    "slug": "gyeonggi",
    "name": "경기",
-   "count": 9610,
+   "count": 9614,
    "districts": [
     "가평군",
     "고양시",
@@ -291,8 +291,8 @@
     127.690996
    ],
    "center": [
-    37.420022,
-    127.053383
+    37.419806,
+    127.053445
    ],
    "file": "toilets-gyeonggi.json"
   },
