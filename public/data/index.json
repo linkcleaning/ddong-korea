@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-12-11T10:05:15.075Z",
+ "generatedAt": "2026-12-12T10:30:43.335Z",
  "referenceDate": "2026-12-29",
- "count": 52089,
+ "count": 52118,
  "regions": [
   {
    "slug": "seoul",
@@ -53,7 +53,7 @@
   {
    "slug": "busan",
    "name": "부산",
-   "count": 2553,
+   "count": 2551,
    "districts": [
     "강서구",
     "금정구",
@@ -79,8 +79,8 @@
     129.262749
    ],
    "center": [
-    35.155707,
-    129.057515
+    35.155762,
+    129.057614
    ],
    "file": "toilets-busan.json"
   },
@@ -299,7 +299,7 @@
   {
    "slug": "gangwon",
    "name": "강원",
-   "count": 4060,
+   "count": 4091,
    "districts": [
     "강릉시",
     "고성군",
@@ -310,6 +310,7 @@
     "양양군",
     "영월군",
     "원주시",
+    "인제군",
     "정선군",
     "철원군",
     "춘천시",
@@ -326,8 +327,8 @@
     129.327246
    ],
    "center": [
-    37.561104,
-    128.535997
+    37.574576,
+    128.527497
    ],
    "file": "toilets-gangwon.json"
   },
