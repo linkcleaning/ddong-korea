@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-12-15T15:00:03.435Z",
+ "generatedAt": "2026-12-16T09:13:18.007Z",
  "referenceDate": "2026-12-29",
- "count": 51947,
+ "count": 52154,
  "regions": [
   {
    "slug": "seoul",
@@ -251,7 +251,7 @@
   {
    "slug": "gyeonggi",
    "name": "경기",
-   "count": 9410,
+   "count": 9615,
    "districts": [
     "가평군",
     "고양시",
@@ -277,6 +277,7 @@
     "용인시",
     "의왕시",
     "의정부시",
+    "이천시",
     "파주시",
     "평택시",
     "포천시",
@@ -286,12 +287,12 @@
    "bbox": [
     36.960697,
     126.581939,
-    38.102845,
+    38.101868,
     127.690996
    ],
    "center": [
-    37.427923,
-    127.050814
+    37.419728,
+    127.053445
    ],
    "file": "toilets-gyeonggi.json"
   },
@@ -428,7 +429,7 @@
   {
    "slug": "gyeongbuk",
    "name": "경북",
-   "count": 4878,
+   "count": 4880,
    "districts": [
     "경산시",
     "경주시",
