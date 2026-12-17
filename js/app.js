@@ -827,7 +827,7 @@ function renderGuide() {
       ${contactCard()}
       ${rateCard()}
     </div>
-    <p class="app-ver">v3</p>
+    <p class="app-ver">v4</p>
     <p class="admin-link"><a href="admin.html">${icon("shield")}${esc(t("guide.admin"))}</a></p></div>`;
 }
 
