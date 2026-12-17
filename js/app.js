@@ -330,6 +330,14 @@ function playMascot(el) {
   }, 560);
 }
 
+// 화장실 종류 이름 (외국어 화면에서는 번역)
+const TYPE_NAMES = {
+  en: { "공중화장실": "Public toilet", "개방화장실": "Open-access toilet", "간이화장실": "Portable toilet", "이동화장실": "Mobile toilet" },
+  ja: { "공중화장실": "公衆トイレ", "개방화장실": "開放トイレ", "간이화장실": "簡易トイレ", "이동화장실": "移動トイレ" },
+  zh: { "공중화장실": "公共厕所", "개방화장실": "开放厕所", "간이화장실": "简易厕所", "이동화장실": "移动厕所" },
+};
+const typeName = (v) => (v && TYPE_NAMES[state.lang]?.[v]) || v || "";
+
 // ---------- 토스트 ----------
 let toastTimer;
 function toast(msg, err = false) {
@@ -575,7 +583,7 @@ function renderDrawer() {
   const reviews = state.reviews[x.id] || [];
   const avg = avgFor(x.id);
   const myRating = state.ratings[x.id] || 0;
-  const tip = t("detail.tipTemplate").replace("{type}", x.type || (state.lang === "ko" ? "공공" : "public"));
+  const tip = t("detail.tipTemplate").replace("{type}", typeName(x.type) || (state.lang === "ko" ? "공공" : "public"));
   const separated = x.unisex === null || x.unisex === undefined ? null : !x.unisex;
   el.innerHTML = `
     <div class="grabber" aria-hidden="true"></div>
@@ -584,7 +592,7 @@ function renderDrawer() {
         <div class="d-badges">
           <span class="badge-s ${st.cls}"><span class="dot"></span>${esc(st.label)}</span>
           <span class="badge-s b-official">${esc(t("common.official"))}</span>
-          ${x.type ? `<span class="badge-s b-olle">${esc(x.type)}</span>` : ""}
+          ${x.type ? `<span class="badge-s b-olle">${esc(typeName(x.type))}</span>` : ""}
         </div>
         <h2 id="drawer-title">${esc(x.name)}</h2>
         <p class="d-addr">${esc(x.address)}${x.lotAddress ? `<br><small>${esc(x.lotAddress)}</small>` : ""}</p>
@@ -819,7 +827,7 @@ function renderGuide() {
       ${contactCard()}
       ${rateCard()}
     </div>
-    <p class="app-ver">v2</p>
+    <p class="app-ver">v3</p>
     <p class="admin-link"><a href="admin.html">${icon("shield")}${esc(t("guide.admin"))}</a></p></div>`;
 }
 
@@ -907,6 +915,7 @@ function renderMascotFloat() {
 }
 
 function render() {
+  document.body.dataset.view = state.view;
   $("#view-list").hidden = state.view !== "list";
   $("#view-map").hidden = state.view !== "map";
   $("#view-guide").hidden = state.view !== "guide";

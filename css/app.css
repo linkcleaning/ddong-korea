@@ -549,3 +549,13 @@ button.n-go { width: 100%; border: 0; font-family: inherit; cursor: pointer; }
 .rv-go { display: block; width: 100%; padding: 15px 16px; border: 0; border-radius: 16px; background: var(--hallabong); color: #fff; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 8px 18px rgba(232,74,130,.28); }
 .rv-btn { background: #FFF4D6 !important; color: #8A5A00 !important; }
 .app-ver { margin: 18px 0 0; text-align: center; font-size: 10px; color: var(--muted); opacity: .45; }
+
+/* 글이 많은 화면(긴급·이용 안내)에서는 똥글이·홈 버튼이 글을 가리지 않게 오른쪽 아래로 */
+body[data-view="sos"] .mascot-float, body[data-view="guide"] .mascot-float { top: auto; bottom: calc(92px + var(--safe-b)); transform: none; }
+body[data-view="sos"] .mascot-float .bubble, body[data-view="guide"] .mascot-float .bubble { display: none; }
+body[data-view="sos"] #view-sos, body[data-view="guide"] #view-guide { padding-bottom: 150px; }
+/* 외국어 화면: 시설 칸 글자가 길어도 잘리지 않게 (상태는 다음 줄로) */
+.flags { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html:not([lang^="ko"]) .flag { flex-wrap: wrap; row-gap: 2px; }
+html:not([lang^="ko"]) .flag .n { overflow-wrap: break-word; }
+html:not([lang^="ko"]) .flag .st { flex-basis: 100%; padding-left: 26px; }
