@@ -1,0 +1,30 @@
+name: 앱스토어 상태 보기 (읽기 전용)
+on:
+  workflow_dispatch:
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ASC_KEY_ID: FSK86ATHXN
+      ASC_ISSUER_ID: 22266a72-f903-4eb4-8c12-3dc10d6f28fe
+    steps:
+      - uses: actions/checkout@v4
+      - name: 상태 읽기
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          OUT: ${{ runner.temp }}/status.log
+        run: |
+          pip install --quiet pyjwt cryptography requests
+          python3 ios-apps/asc_status.py
+      - name: 기록 남기기
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/o" && cd "$RUNNER_TEMP/o"
+          cp "$RUNNER_TEMP/status.log" . 2>/dev/null || echo "기록 없음" > status.log
+          git init -q -b asc-status-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "상태 기록"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" asc-status-logs
