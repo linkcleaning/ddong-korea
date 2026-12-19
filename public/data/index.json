@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-12-17T23:31:06.158Z",
+ "generatedAt": "2026-12-19T22:58:18.549Z",
  "referenceDate": "2026-12-29",
- "count": 52185,
+ "count": 52184,
  "regions": [
   {
    "slug": "seoul",
@@ -188,7 +188,7 @@
   {
    "slug": "daejeon",
    "name": "대전",
-   "count": 1652,
+   "count": 1651,
    "districts": [
     "대덕구",
     "동구",
