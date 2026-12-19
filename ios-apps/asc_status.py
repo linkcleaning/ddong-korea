@@ -20,4 +20,25 @@ for i in get(f'/apps/{APP}/appInfos')['data']:
     out.append(f"앱 정보 {st}: " + ', '.join(names))
 for r in get(f'/apps/{APP}/customerReviews', sort='-createdDate', limit=10).get('data', []):
     a = r['attributes']; out.append(f"리뷰 {a['rating']}점 {a['createdDate'][:10]} {a.get('title','')} / {a.get('body','')[:150]}")
+try:
+    av = get(f'/apps/{APP}/appAvailabilityV2', **{'include': 'territoryAvailabilities', 'limit[territoryAvailabilities]': 50})
+    on = [i['id'] for i in av.get('included', []) if i['attributes'].get('available')]
+    ids = []
+    for i in av.get('included', []):
+        if i['attributes'].get('available'):
+            t = (i.get('relationships', {}).get('territory', {}).get('data') or {}).get('id')
+            ids.append(t or i['id'])
+    nxt = av['data'].get('relationships', {}).get('territoryAvailabilities', {}).get('links', {}).get('related')
+    if nxt:
+        allids = []; url = nxt
+        while url:
+            r = S.get(url, params={'limit': 200, 'include': 'territory'}, timeout=60); r.raise_for_status(); j = r.json()
+            for d in j['data']:
+                if d['attributes'].get('available'):
+                    allids.append(d['relationships']['territory']['data']['id'])
+            url = j.get('links', {}).get('next')
+        ids = allids
+    out.append(f"출시 국가 {len(ids)}곳: " + ', '.join(sorted(ids)))
+except Exception as e:
+    out.append(f"출시 국가 읽기 실패: {e}")
 print('\n'.join(out)); open(os.environ.get('OUT', 'status.log'), 'w').write('\n'.join(out) + '\n')
