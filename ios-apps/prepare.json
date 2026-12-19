@@ -19,9 +19,13 @@
     {
       "dir": "app/ttobak/_store/ios67",
       "type": "APP_IPHONE_67"
+    },
+    {
+      "dir": "app/ttobak/_store/ipad13",
+      "type": "APP_IPAD_PRO_3GEN_129"
     }
   ],
-  "try": 1,
+  "try": 2,
   "appInfo": {
     "ko": {
       "name": "약챙김 - 큰글씨 복약·메모·가족전화",
