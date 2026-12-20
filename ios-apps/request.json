@@ -1,13 +1,13 @@
 {
   "_설명": "이 파일을 바꿔서 올리면 아래 앱을 아이폰용으로 빌드해요. upload가 true면 TestFlight(App Store Connect)까지 올려요.",
   "repo": "linkcleaning/linkcleaning.github.io",
-  "ref": "yakchaenggim-app",
-  "name": "약챙김",
-  "name_en": "Yakchaenggim",
-  "bundle": "com.linkclean.yakchaenggim",
+  "ref": "worldview-app",
+  "name": "월드뷰",
+  "name_en": "WorldView Live Cams",
+  "bundle": "com.linkclean.worldview",
   "project": "ios/App/App.xcodeproj",
   "scheme": "App",
   "version": "1.0.0",
   "upload": true,
-  "try": 2
+  "try": 1
 }
