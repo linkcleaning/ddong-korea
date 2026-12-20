@@ -38,11 +38,11 @@
   "screenshots_locale": "ko",
   "shots": [
     {
-      "dir": "app/_store/ios67",
+      "dir": "app/world/_store/ios67",
       "type": "APP_IPHONE_67"
     }
   ],
-  "try": 2,
+  "try": 3,
   "appInfo": {
     "ko": {
       "name": "월드뷰 WorldView - 세계 라이브 캠",
