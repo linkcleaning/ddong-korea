@@ -151,6 +151,49 @@ def set_app_info():
             call('POST', '/appInfoLocalizations', data=json.dumps(body))
             log(locale, '앱 이름·부제 새로 넣음:', attrs)
 
+
+def set_extras():
+    """저작권·카테고리·심사 정보(메모·연락처) — prepare.json 의 "copyright", "categories", "review" (있을 때만)"""
+    app = CFG['app_id']
+    vs = call('GET', f'/apps/{app}/appStoreVersions', params={'filter[platform]': 'IOS', 'limit': 20})['data']
+    v = next((x for x in vs if x['attributes']['versionString'] == CFG['version']), None)
+    if not v:
+        return
+    vid = v['id']
+    if CFG.get('copyright'):
+        try:
+            call('PATCH', f'/appStoreVersions/{vid}', data=json.dumps({'data': {'type': 'appStoreVersions', 'id': vid, 'attributes': {'copyright': CFG['copyright']}}}))
+            log('저작권 넣음:', CFG['copyright'])
+        except Exception as e:
+            log('저작권 넣기 실패:', str(e)[:500])
+    cats = CFG.get('categories') or {}
+    if cats:
+        try:
+            infos = call('GET', f'/apps/{app}/appInfos')['data']
+            info = next((i for i in infos if (i['attributes'].get('appStoreState') or i['attributes'].get('state')) not in ('READY_FOR_SALE', 'READY_FOR_DISTRIBUTION')), None)
+            rel = {}
+            if cats.get('primary'):
+                rel['primaryCategory'] = {'data': {'type': 'appCategories', 'id': cats['primary']}}
+            if cats.get('secondary'):
+                rel['secondaryCategory'] = {'data': {'type': 'appCategories', 'id': cats['secondary']}}
+            call('PATCH', f"/appInfos/{info['id']}", data=json.dumps({'data': {'type': 'appInfos', 'id': info['id'], 'relationships': rel}}))
+            log('카테고리 넣음:', cats)
+        except Exception as e:
+            log('카테고리 넣기 실패:', str(e)[:500])
+    rv = CFG.get('review') or {}
+    if rv:
+        try:
+            cur = call('GET', f'/appStoreVersions/{vid}/appStoreReviewDetail', ok=(200, 404)).get('data')
+            if cur:
+                call('PATCH', f"/appStoreReviewDetails/{cur['id']}", data=json.dumps({'data': {'type': 'appStoreReviewDetails', 'id': cur['id'], 'attributes': rv}}))
+            else:
+                call('POST', '/appStoreReviewDetails', data=json.dumps({'data': {'type': 'appStoreReviewDetails', 'attributes': rv,
+                     'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': vid}}}}}))
+            log('심사 정보(메모·연락처) 넣음')
+        except Exception as e:
+            log('심사 정보 넣기 실패:', str(e)[:500])
+
+
 def upload_shots(locid, folder, target_type=None):
     files = sorted(f for f in os.listdir(folder) if f.endswith('.png'))
     sets = call('GET', f'/appStoreVersionLocalizations/{locid}/appScreenshotSets')['data']
@@ -202,6 +245,10 @@ if __name__ == '__main__':
             set_app_info()
         except Exception as e:
             log('앱 이름·부제 바꾸기 실패:', str(e)[:800])
+        try:
+            set_extras()
+        except Exception as e:
+            log('저작권·카테고리·심사 정보 실패:', str(e)[:800])
         log('✅ 준비 완료 — App Store Connect에서 [심사에 추가/제출]만 누르면 돼요 (제출은 하지 않았어요)')
     except Exception as e:
         ok = False

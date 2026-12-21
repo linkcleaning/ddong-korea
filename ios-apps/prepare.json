@@ -1,68 +1,45 @@
 {
   "_설명": "App Store Connect 새 버전을 제출 직전까지 준비 (제출은 안 함). 바꿔서 올리면 실행돼요.",
-  "repo": "linkcleaning/linkcleaning.github.io",
-  "app_id": "6849860920",
-  "version": "1.0.0",
-  "build": 1007,
+  "repo": "linkcleaning/lucky-lotto",
+  "app_id": "6850187512",
+  "version": "1.0",
+  "build": 1008,
   "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
-      "keywords": "라이브캠,웹캠,실시간,세계여행,시부야,타임스퀘어,오로라,공항,날씨,세계시계,풍경,힐링,CCTV",
-      "promotionalText": "지금 이 순간, 세계의 창문을 열어 보세요. 도쿄·뉴욕·런던·제주의 라이브와 6만여 곳 웹캠을 현지 시각·날씨와 함께.",
-      "description": "지금 이 순간, 세계의 창문을 열어 보세요.\n\n월드뷰는 도쿄 시부야 교차로, 뉴욕 타임스스퀘어, 런던 애비로드, 제주 성산일출봉처럼 전 세계 명소의 라이브 영상과 공개 웹캠을 그곳의 현지 시각·날씨와 함께 보여 주는 앱입니다.\n\n■ 추천 — 바로 켜지는 라이브\n· 유튜브 라이브 캠과 우주에서 본 지구(기상위성 사진)를 한 화면에\n· 오늘의 창문: 매번 새로운 도시가 반겨 줘요\n· 도시, 동물·자연, 우주·하늘, 기차·공항, 화산·바다 테마별로 골라 보기\n\n■ 전 세계 탐색 — 6만여 곳의 웹캠\n· 인기순·최신 등록순 정렬\n· 한국·일본·유럽·미국, 해변·산·도시·공항 칩으로 한 번에 거르기\n· 도시 이름을 검색하면 그 주변 웹캠을 찾아 줘요\n· 아무 곳이나 열어보기: 누르기만 하면 세계 어딘가로 떠나요\n\n■ 매일 오늘의 창문 알림\n· 정한 시간에 세계 어딘가의 라이브 창문을 하나 골라 알려 드려요\n· 알림을 누르면 그 도시의 라이브가 바로 열려요\n\n■ 세계시계·지도·날씨\n· 원하는 도시를 추가하는 세계시계\n· 세계 지도에서 캠 위치를 보고 바로 열기\n· 캠마다 현지 시각, 낮·밤, 현재 날씨 표시\n\n■ 즐겨찾기와 내 캠\n· 마음에 드는 캠은 하트 버튼으로 모아 두기\n· 직접 찾은 유튜브 라이브나 웹캠 사진 주소를 '내 캠'에 추가\n\n■ 안심하고 쓰세요\n· 회원가입이 없고 광고도 없어요\n· 즐겨찾기와 내 캠은 내 휴대폰에만 저장돼요\n· 한국어·English·日本語·中文 지원\n\n※ 라이브 영상은 YouTube 공식 플레이어로 재생되며 저작권은 각 채널에 있습니다. 방송 사정에 따라 일부 캠은 쉬거나 바뀔 수 있어요.\n※ Webcams provided by windy.com · 날씨: Open-Meteo · 지도: © OpenStreetMap 기여자, Esri",
-      "supportUrl": "https://linkcleaning.github.io/world/privacy.html",
-      "marketingUrl": "https://linkcleaning.github.io/world/"
-    },
-    "en-US": {
-      "keywords": "webcam,live cam,earthcam,travel,times square,shibuya,aurora,airport,weather,world clock,scenery",
-      "promotionalText": "Open a window to the world right now: live cams from Tokyo, New York, London and Jeju, plus 60,000+ webcams with local time and weather.",
-      "description": "Open a window to the world, right now.\n\nWorldView shows live streams and public webcams from famous places — Shibuya Crossing in Tokyo, Times Square in New York, Abbey Road in London, Seongsan Ilchulbong in Jeju — together with each place's local time and weather.\n\n■ Featured — ready to watch\n· YouTube live cams plus Earth from space (weather satellite photos)\n· Today's window: a new city greets you every time\n· Browse by theme: Cities, Wildlife & Nature, Space & Sky, Trains & Airports, Volcanoes & Sea\n\n■ Explore the world — 60,000+ webcams\n· Sort by Popular or Newest\n· One-tap filters: Korea, Japan, Europe, USA, Beaches, Mountains, Cities, Airports\n· Search a city to find webcams around it\n· Open anywhere at random — one tap takes you somewhere new\n\n■ Daily window reminder\n· At the time you choose, we pick a live window somewhere in the world for you\n· Tap the notification to open that city's live view\n\n■ World clock, map and weather\n· Add any city to your world clock\n· See cams on a world map and open them in one tap\n· Local time, day or night, and current weather on every cam\n\n■ Favorites and My Cams\n· Save the cams you love with the heart button\n· Add your own YouTube live link or webcam photo link to My Cams\n\n■ Private by design\n· No sign-up, no ads\n· Favorites and My Cams stay on your phone\n· Available in English, 한국어, 日本語 and 中文\n\nLive videos play in YouTube's official player; copyright belongs to each channel. Some streams may pause or change.\nWebcams provided by windy.com · Weather: Open-Meteo · Map: © OpenStreetMap contributors, Esri",
-      "supportUrl": "https://linkcleaning.github.io/world/privacy.html",
-      "marketingUrl": "https://linkcleaning.github.io/world/"
-    },
-    "ja": {
-      "keywords": "ライブカメラ,ウェブカメラ,リアルタイム,旅行,渋谷,タイムズスクエア,オーロラ,空港,天気,世界時計,景色,癒し",
-      "promotionalText": "いま、世界の窓をひらこう。東京・ニューヨーク・ロンドン・済州のライブと6万以上のカメラを現地時刻・天気と一緒に。",
-      "description": "いま、この瞬間の世界の窓をひらこう。\n\nワールドビューは、東京・渋谷スクランブル交差点、ニューヨークのタイムズスクエア、ロンドンのアビー・ロード、韓国・済州の城山日出峰など、世界の名所のライブ映像と公開ウェブカメラを、現地時刻と天気と一緒に見られるアプリです。\n\n■ おすすめ — すぐに見られるライブ\n· YouTubeライブカメラと、宇宙から見た地球（気象衛星写真）\n· 今日の窓：開くたびに新しい都市が迎えてくれます\n· 都市、動物・自然、宇宙・空、鉄道・空港、火山・海のテーマ別に\n\n■ 世界を探す — 6万か所以上のウェブカメラ\n· 人気順・新着順で並べ替え\n· 韓国・日本・ヨーロッパ・アメリカ、ビーチ・山・都市・空港をワンタップで絞り込み\n· 都市名で検索すると周辺のカメラを表示\n· どこかをランダムに開く：押すだけで世界のどこかへ\n\n■ 毎日の「今日の窓」通知\n· 決めた時間に、世界のどこかのライブ窓をひとつ選んでお知らせします\n\n■ 世界時計・地図・天気\n· 好きな都市を追加できる世界時計\n· 世界地図でカメラの場所を確認してすぐ再生\n· カメラごとに現地時刻、昼夜、現在の天気を表示\n\n■ お気に入りとマイカメラ\n· 気に入ったカメラはハートボタンで保存\n· 自分で見つけたYouTubeライブやカメラ写真のURLを追加\n\n■ 安心して使えます\n· 会員登録なし、広告なし\n· お気に入りとマイカメラは端末内にのみ保存\n· 日本語・English・한국어・中文に対応\n\nライブ映像はYouTube公式プレーヤーで再生され、著作権は各チャンネルに帰属します。配信の都合で休止・変更される場合があります。\nWebcams provided by windy.com · 天気：Open-Meteo · 地図：© OpenStreetMap 貢献者、Esri",
-      "supportUrl": "https://linkcleaning.github.io/world/privacy.html",
-      "marketingUrl": "https://linkcleaning.github.io/world/"
-    },
-    "zh-Hans": {
-      "keywords": "直播,摄像头,实时,旅行,涩谷,时代广场,极光,机场,天气,世界时钟,风景,治愈",
-      "promotionalText": "此刻，打开世界之窗。东京、纽约、伦敦、济州的直播与6万多个摄像头，配上当地时间与天气。",
-      "description": "此刻，打开一扇世界之窗。\n\n世界视窗（WorldView）汇集东京涩谷十字路口、纽约时代广场、伦敦艾比路、韩国济州城山日出峰等世界名胜的直播和公开摄像头，并同时显示当地时间与天气。\n\n■ 推荐 — 即刻观看\n· YouTube 直播摄像头，以及从太空看地球（气象卫星照片）\n· 今日之窗：每次打开都有新的城市\n· 按主题浏览：城市、动物·自然、太空·天空、火车·机场、火山·海洋\n\n■ 探索全球 — 6万多个摄像头\n· 按最热门或最新添加排序\n· 一键筛选：韩国、日本、欧洲、美国、海滩、山景、城市、机场\n· 搜索城市名即可查找周边摄像头\n· 随机打开一处：一点即可前往世界某处\n\n■ 每日“今日之窗”提醒\n· 在您设定的时间，为您挑选世界某处的一扇直播之窗\n\n■ 世界时钟·地图·天气\n· 可自由添加城市的世界时钟\n· 在世界地图上查看摄像头位置并一键打开\n· 每个摄像头都显示当地时间、昼夜与当前天气\n\n■ 收藏与我的摄像头\n· 点爱心按钮收藏喜欢的摄像头\n· 添加你自己找到的 YouTube 直播或摄像头照片链接\n\n■ 安心使用\n· 无需注册，没有广告\n· 收藏和“我的摄像头”只保存在你的手机里\n· 支持中文、English、한국어、日本語\n\n直播通过 YouTube 官方播放器播放，版权归各频道所有。部分直播可能因故暂停或变更。\nWebcams provided by windy.com · 天气：Open-Meteo · 地图：© OpenStreetMap 贡献者、Esri",
-      "supportUrl": "https://linkcleaning.github.io/world/privacy.html",
-      "marketingUrl": "https://linkcleaning.github.io/world/"
+      "keywords": "로또,로또QR,당첨확인,당첨번호,로또번호,번호관리,번호통계,QR스캔,추첨알림,로또645,번호생성,행운번호,복권결과",
+      "promotionalText": "산 로또 용지 QR만 찍으면 번호가 저장되고, 추첨이 끝나면 몇 등인지 자동으로 맞춰드려요. 1회부터 전체 번호 통계와 세 가지 번호 뽑기 방식도 담았어요.",
+      "description": "산 로또, 아직도 번호를 하나하나 맞춰보세요?\n행운로또는 로또 용지의 QR 코드를 찍어 번호를 저장하고, 매주 추첨 결과와 자동으로 맞춰 보는 로또 번호 관리 앱이에요.\n\n■ 용지 QR 한 번이면 끝\n· 자동·반자동·수동 용지 모두 QR을 찍으면 회차와 번호가 바로 저장돼요\n· 이미 추첨이 끝난 용지는 찍는 즉시 몇 등인지 보여줘요\n· QR이 잘 안 읽히면 사진에서 불러오거나 번호를 직접 입력할 수 있어요\n\n■ 회차별 자동 당첨 확인\n· 저장한 번호를 회차별로 모아 보여줘요\n· 줄마다 몇 개 맞았는지, 몇 등인지 한눈에 표시해요\n· 1등~5등 당첨 집계를 표로 정리해 드려요\n· 토요일 추첨이 끝나면 \"결과가 나왔어요\" 알림을 보내드려요\n\n■ 당첨번호와 번호 통계\n· 회차별 당첨번호와 보너스 번호를 확인할 수 있어요\n· 1회부터 전체 회차 기준으로 많이 나온 번호, 적게 나온 번호, 오래 안 나온 번호를 정리했어요\n· 번호별 나온 횟수, 구간·홀짝 비율, 번호 합계를 전체·최근 1년·최근 10회로 볼 수 있어요\n\n■ 세 가지 번호 뽑기\n· 내 숫자: 가족 생일·차량번호처럼 의미 있는 숫자를 줄마다 나눠 넣고, 5줄이 서로 다른 숫자 30개를 덮도록 겹치지 않게 뽑아요\n· 무작위: 1~45에서 고르게 뽑고, 많은 사람이 고르는 흔한 무늬는 피해요\n· 보장 조합: 번호 8~10개를 정하면, 그중 3개가 나왔을 때 3개 일치 줄이 반드시 한 줄 나오도록 조합표를 짜 드려요\n· 줄마다 남들과 얼마나 겹칠지(추정)를 표시하고, 뽑은 번호를 지난 30회에 대입해 볼 수 있어요\n· 마음에 드는 줄만 골라 저장하고, 카카오톡·문자로 바로 보낼 수 있어요\n\n■ 재미로 보는 오늘의 운\n· 생년월일로 띠와 오늘의 기운을 재미로 알려드려요\n\n■ 개인정보 걱정 없이\n· 회원가입·로그인이 없어요\n· 모든 정보는 내 휴대폰 안에만 저장되고, 서버로 보내지 않아요\n· 광고·분석 도구를 쓰지 않아요\n\n[꼭 알아두세요]\n· 행운로또는 동행복권·복권위원회와 관련 없는 개인이 만든 앱이며, 복권 판매·구매 대행·결제 기능이 없어요.\n· 어떤 번호든, 어떤 방식으로 뽑든 한 줄의 당첨 확률은 같아요. 이 앱은 당첨 확률을 높여 주지 않아요.\n· 번호 통계는 지난 추첨을 정리한 참고 자료이며 다음 추첨을 예측하지 않아요. 오늘의 운은 재미로 보는 기능이에요.\n· 당첨 여부와 당첨금은 동행복권 공식 발표로 꼭 확인하세요.\n· 복권은 만 19세 이상만 구매할 수 있어요. 도박 문제 상담 ☎ 1336",
+      "supportUrl": "https://linkcleaning.github.io/lucky-lotto/privacy.html#contact",
+      "marketingUrl": "https://linkcleaning.github.io/lucky-lotto/"
     }
   },
   "screenshots_locale": "ko",
   "shots": [
     {
-      "dir": "app/world/_store/ios67",
+      "dir": "app/store/ios69",
       "type": "APP_IPHONE_67"
     }
   ],
-  "try": 3,
+  "try": 1,
   "appInfo": {
     "ko": {
-      "name": "월드뷰 WorldView - 세계 라이브 캠",
-      "subtitle": "세계 라이브 캠·세계시계·날씨",
-      "privacyPolicyUrl": "https://linkcleaning.github.io/world/privacy.html"
-    },
-    "en-US": {
-      "name": "WorldView: Live World Webcams",
-      "subtitle": "Live cams, clocks & weather",
-      "privacyPolicyUrl": "https://linkcleaning.github.io/world/privacy.html"
-    },
-    "ja": {
-      "name": "ワールドビュー WorldView",
-      "subtitle": "世界のライブカメラ・時計・天気",
-      "privacyPolicyUrl": "https://linkcleaning.github.io/world/privacy.html"
-    },
-    "zh-Hans": {
-      "name": "世界视窗 WorldView",
-      "subtitle": "全球直播摄像头·世界时钟·天气",
-      "privacyPolicyUrl": "https://linkcleaning.github.io/world/privacy.html"
+      "name": "행운로또 - QR 당첨확인·번호관리",
+      "subtitle": "산 로또 QR 저장하고 자동 당첨 확인",
+      "privacyPolicyUrl": "https://linkcleaning.github.io/lucky-lotto/privacy.html"
     }
+  },
+  "copyright": "2026 linkdole",
+  "categories": {
+    "primary": "UTILITIES",
+    "secondary": "LIFESTYLE"
+  },
+  "review": {
+    "contactFirstName": "Seungwoo",
+    "contactLastName": "Han",
+    "contactPhone": "+82 50-6520-0440",
+    "contactEmail": "0817han@hanmail.net",
+    "demoAccountRequired": false,
+    "notes": "Lucky Lotto (행운로또) is a personal lottery ticket manager for Korea's Lotto 6/45. It does NOT sell lottery tickets, take payments, or offer any real-money or simulated gambling. It is not affiliated with Dong-hang Lottery (the official operator).\n\nCore features (native):\n1. Scan the QR code printed on a paper Lotto ticket (native camera barcode scanner) – the round and numbers are saved on the device.\n2. Automatic result check per round: each line shows how many numbers matched and the prize rank; a summary table shows ranks 1–5.\n3. Local notification after the Saturday draw for rounds the user has saved (scheduled on-device, no server).\n4. Past winning numbers list (public data, downloaded as a static JSON file).\n5. Optional number generator weighted by numbers meaningful to the user (birthdays, car plate), with haptics and native share sheet. The slot-machine style reel animation is purely decorative: there are no coins, bets, credits, payouts or rewards of any kind — the reels simply stop on the generated lottery numbers.\n6. Number statistics for all past draws (frequency, overdue numbers, odd/even and range distribution) – shown as reference only, with a note that past results do not predict future draws.\n7. Three generation modes: spread (5 lines covering 30 distinct numbers), plain random, and a \"wheel\" (covering design) that guarantees a 3-match line if 3 of the user's 8–10 chosen numbers are drawn. The app states in each place that none of these raises the odds of a line.\n8. \"Just for fun\" daily luck card – clearly labeled as entertainment; the app states that every number has the same odds.\n\nHow to test without a real ticket:\n- Open https://linkcleaning.github.io/lucky-lotto/store/review-qr.html on another screen.\n- In the app tap \"산 로또 QR 찍고 당첨 확인\" (Scan ticket QR) and scan a sample code.\n  · Round 1247 sample: shows the result immediately (5th and 4th prize lines).\n  · \"Upcoming draw\" sample (the page always shows the next round): saved as \"before draw\"; a notification is scheduled for after the draw.\n- You can also use \"사진에서 불러오기\" (load from photo) or \"용지 번호 직접 입력\" (manual entry).\n\nPrivacy: no account, no tracking, no analytics, no ads. All data is stored only on the device. Camera is used only to read the ticket QR.\nResponsible play: the app shows that lottery purchase is limited to ages 19+ in Korea and shows the national problem-gambling helpline (1336)."
   }
 }
