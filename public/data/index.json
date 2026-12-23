@@ -3,9 +3,9 @@
  "sourcePages": [
   "https://www.data.go.kr/data/15155058/openapi.do"
  ],
- "generatedAt": "2026-12-22T02:04:27.889Z",
+ "generatedAt": "2026-12-23T00:20:34.195Z",
  "referenceDate": "2026-12-29",
- "count": 52231,
+ "count": 52246,
  "regions": [
   {
    "slug": "seoul",
@@ -143,7 +143,7 @@
   {
    "slug": "jeonnam-gwangju",
    "name": "전남광주",
-   "count": 5293,
+   "count": 5308,
    "districts": [
     "강진군",
     "고흥군",
@@ -180,8 +180,8 @@
     127.76839
    ],
    "center": [
-    34.95018,
-    126.916626
+    34.949911,
+    126.916373
    ],
    "file": "toilets-jeonnam-gwangju.json"
   },
