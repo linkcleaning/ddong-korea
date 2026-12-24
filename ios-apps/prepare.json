@@ -20,8 +20,8 @@
   },
   "shots_by_locale": {
     "ja": [
-      {"dir": "ttobak/_store/ja_ios67", "type": "APP_IPHONE_67"},
-      {"dir": "ttobak/_store/ja_ipad13", "type": "APP_IPAD_PRO_3GEN_129"}
+      {"dir": "app/ttobak/_store/ja_ios67", "type": "APP_IPHONE_67"},
+      {"dir": "app/ttobak/_store/ja_ipad13", "type": "APP_IPAD_PRO_3GEN_129"}
     ]
   },
   "appInfo": {
@@ -32,5 +32,5 @@
     }
   },
   "add_territories": ["JPN"],
-  "try": 3
+  "try": 4
 }

@@ -204,9 +204,10 @@ def add_territories():
         return
     app = CFG['app_id']
     av = call('GET', f'/apps/{app}/appAvailabilityV2', ok=(200, 404)).get('data')
+    V2 = 'https://api.appstoreconnect.apple.com/v2'
     if not av:
         log('판매 국가 정보 없음 — 건너뜀'); return
-    nxt = f"/appAvailabilities/{av['id']}/territoryAvailabilities"
+    nxt = f"{V2}/appAvailabilities/{av['id']}/territoryAvailabilities"
     params = {'limit': 200, 'include': 'territory'}
     rows = []
     while nxt:
