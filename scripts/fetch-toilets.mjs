@@ -55,7 +55,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function getJson(url, opts = {}, tries = 4) {
   for (let i = 1; i <= tries; i++) {
     try {
-      const res = await fetch(url, opts);
+      const res = await fetch(url, { signal: AbortSignal.timeout(30000), ...opts });
       const text = await res.text();
       if (res.status === 429) throw Object.assign(new Error("요청 한도 초과(429)"), { quota: true });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
@@ -110,7 +110,16 @@ async function fetchPageFull(key, pageNo, expected) {
 }
 
 async function fetchAll(key) {
-  const first = await fetchPage(key, 1);
+  // 공공데이터포털이 잠깐 응답하지 않을 때가 있어요(11/6·12/19·12/24) — 첫 쪽은 최대 약 7분 기다리며 다시 시도
+  let first;
+  for (let i = 1; i <= 6; i++) {
+    try { first = await fetchPage(key, 1); break; }
+    catch (e) {
+      if (i === 6 || e.quota || /API 오류|JSON 아님/.test(e.message)) throw e;
+      console.warn(`  첫 쪽 응답 없음(${e.message}) — ${20 * i}초 뒤 다시 (${i}/5)`);
+      await sleep(20000 * i);
+    }
+  }
   const pages = Math.ceil(first.total / ROWS);
   console.log(`전국 ${first.total}건, ${pages}쪽 받는 중...`);
   const all = [...first.items];
@@ -368,6 +377,11 @@ async function main() {
 
 main().catch((e) => {
   console.error("❌", e.message);
+  // 서버가 응답하지 않은 날은 실패로 끝내지 않아요 — 기존 데이터는 그대로, 내일 새벽에 다시 받아요
+  if (/fetch failed|aborted|timeout|HTTP 5\d\d|ECONN|ETIMEDOUT|EAI_AGAIN/i.test(String(e.message))) {
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=공공데이터포털 응답 없음::기존 데이터를 그대로 두고 내일 다시 받아요 (${String(e.message).replace(/\r?\n/g, " ")})`);
+    process.exit(0);
+  }
   // GitHub 요약 화면(Annotations)에도 이유가 보이게
   if (process.env.GITHUB_ACTIONS) console.log(`::error title=수집 실패::${String(e.message).replace(/\r?\n/g, " ")}`);
   process.exit(1);
