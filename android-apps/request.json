@@ -1,10 +1,10 @@
 {
   "_설명": "이 파일을 바꿔서 올리면 아래 앱을 안드로이드(Google Play 올리는 .aab)로 빌드해요. 결과 파일은 android-apps-out 브랜치에 생겨요.",
   "repo": "linkcleaning/linkcleaning.github.io",
-  "ref": "tinae-app",
-  "name": "엉뚱한 상식",
-  "vault": "tinae",
-  "package": "com.linkclean.tinae",
+  "ref": "yaong-app",
+  "name": "야옹 비행",
+  "vault": "yaong",
+  "package": "com.linkclean.yaong",
   "version": "1.0.0",
   "try": 1
 }
