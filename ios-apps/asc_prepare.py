@@ -116,7 +116,10 @@ def main():
 
         # 4) 스크린샷
         jobs = CFG.get('shots') or ([{'dir': CFG.get('screenshots_dir'), 'type': CFG.get('display_type', 'APP_IPHONE_67')}] if CFG.get('screenshots_dir') else [])
-        if locale == CFG.get('screenshots_locale'):
+        # 언어별 스크린샷(12/24 일본어판): "shots_by_locale": {"ja": [{dir, type}]}
+        if locale in (CFG.get('shots_by_locale') or {}):
+            jobs = CFG['shots_by_locale'][locale]
+        if locale == CFG.get('screenshots_locale') or locale in (CFG.get('shots_by_locale') or {}):
             for job in jobs:
                 folder = job.get('dir')
                 if not (folder and os.path.isdir(folder)):
@@ -194,6 +197,32 @@ def set_extras():
             log('심사 정보 넣기 실패:', str(e)[:500])
 
 
+def add_territories():
+    """prepare.json "add_territories": ["JPN"] — 판매 국가 추가 (이미 있으면 그대로)"""
+    want = CFG.get('add_territories') or []
+    if not want:
+        return
+    app = CFG['app_id']
+    av = call('GET', f'/apps/{app}/appAvailabilityV2', ok=(200, 404)).get('data')
+    if not av:
+        log('판매 국가 정보 없음 — 건너뜀'); return
+    nxt = f"/appAvailabilities/{av['id']}/territoryAvailabilities"
+    params = {'limit': 200, 'include': 'territory'}
+    rows = []
+    while nxt:
+        r = call('GET', nxt, params=params)
+        rows += r['data']; params = None
+        nxt = (r.get('links') or {}).get('next')
+    for t in want:
+        row = next((x for x in rows if (x.get('relationships', {}).get('territory', {}).get('data') or {}).get('id') == t), None)
+        if not row:
+            log('판매 국가 목록에 없음:', t); continue
+        if row['attributes'].get('available'):
+            log('이미 판매 중인 국가:', t); continue
+        call('PATCH', f"/territoryAvailabilities/{row['id']}", data=json.dumps({'data': {'type': 'territoryAvailabilities', 'id': row['id'], 'attributes': {'available': True}}}))
+        log('판매 국가 추가:', t)
+
+
 def upload_shots(locid, folder, target_type=None):
     files = sorted(f for f in os.listdir(folder) if f.endswith('.png'))
     sets = call('GET', f'/appStoreVersionLocalizations/{locid}/appScreenshotSets')['data']
@@ -245,6 +274,10 @@ if __name__ == '__main__':
             set_app_info()
         except Exception as e:
             log('앱 이름·부제 바꾸기 실패:', str(e)[:800])
+        try:
+            add_territories()
+        except Exception as e:
+            log('판매 국가 추가 실패:', str(e)[:800])
         try:
             set_extras()
         except Exception as e:
