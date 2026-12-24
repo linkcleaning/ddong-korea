@@ -1,45 +1,36 @@
 {
   "_설명": "App Store Connect 새 버전을 제출 직전까지 준비 (제출은 안 함). 바꿔서 올리면 실행돼요.",
-  "repo": "linkcleaning/lucky-lotto",
-  "app_id": "6850187512",
-  "version": "1.0",
-  "build": 1008,
+  "repo": "linkcleaning/linkcleaning.github.io",
+  "app_id": "6849577317",
+  "version": "1.0.1",
+  "build": 1010,
   "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
-      "keywords": "로또,로또QR,당첨확인,당첨번호,로또번호,번호관리,번호통계,QR스캔,추첨알림,로또645,번호생성,행운번호,복권결과",
-      "promotionalText": "산 로또 용지 QR만 찍으면 번호가 저장되고, 추첨이 끝나면 몇 등인지 자동으로 맞춰드려요. 1회부터 전체 번호 통계와 세 가지 번호 뽑기 방식도 담았어요.",
-      "description": "산 로또, 아직도 번호를 하나하나 맞춰보세요?\n행운로또는 로또 용지의 QR 코드를 찍어 번호를 저장하고, 매주 추첨 결과와 자동으로 맞춰 보는 로또 번호 관리 앱이에요.\n\n■ 용지 QR 한 번이면 끝\n· 자동·반자동·수동 용지 모두 QR을 찍으면 회차와 번호가 바로 저장돼요\n· 이미 추첨이 끝난 용지는 찍는 즉시 몇 등인지 보여줘요\n· QR이 잘 안 읽히면 사진에서 불러오거나 번호를 직접 입력할 수 있어요\n\n■ 회차별 자동 당첨 확인\n· 저장한 번호를 회차별로 모아 보여줘요\n· 줄마다 몇 개 맞았는지, 몇 등인지 한눈에 표시해요\n· 1등~5등 당첨 집계를 표로 정리해 드려요\n· 토요일 추첨이 끝나면 \"결과가 나왔어요\" 알림을 보내드려요\n\n■ 당첨번호와 번호 통계\n· 회차별 당첨번호와 보너스 번호를 확인할 수 있어요\n· 1회부터 전체 회차 기준으로 많이 나온 번호, 적게 나온 번호, 오래 안 나온 번호를 정리했어요\n· 번호별 나온 횟수, 구간·홀짝 비율, 번호 합계를 전체·최근 1년·최근 10회로 볼 수 있어요\n\n■ 세 가지 번호 뽑기\n· 내 숫자: 가족 생일·차량번호처럼 의미 있는 숫자를 줄마다 나눠 넣고, 5줄이 서로 다른 숫자 30개를 덮도록 겹치지 않게 뽑아요\n· 무작위: 1~45에서 고르게 뽑고, 많은 사람이 고르는 흔한 무늬는 피해요\n· 보장 조합: 번호 8~10개를 정하면, 그중 3개가 나왔을 때 3개 일치 줄이 반드시 한 줄 나오도록 조합표를 짜 드려요\n· 줄마다 남들과 얼마나 겹칠지(추정)를 표시하고, 뽑은 번호를 지난 30회에 대입해 볼 수 있어요\n· 마음에 드는 줄만 골라 저장하고, 카카오톡·문자로 바로 보낼 수 있어요\n\n■ 재미로 보는 오늘의 운\n· 생년월일로 띠와 오늘의 기운을 재미로 알려드려요\n\n■ 개인정보 걱정 없이\n· 회원가입·로그인이 없어요\n· 모든 정보는 내 휴대폰 안에만 저장되고, 서버로 보내지 않아요\n· 광고·분석 도구를 쓰지 않아요\n\n[꼭 알아두세요]\n· 행운로또는 동행복권·복권위원회와 관련 없는 개인이 만든 앱이며, 복권 판매·구매 대행·결제 기능이 없어요.\n· 어떤 번호든, 어떤 방식으로 뽑든 한 줄의 당첨 확률은 같아요. 이 앱은 당첨 확률을 높여 주지 않아요.\n· 번호 통계는 지난 추첨을 정리한 참고 자료이며 다음 추첨을 예측하지 않아요. 오늘의 운은 재미로 보는 기능이에요.\n· 당첨 여부와 당첨금은 동행복권 공식 발표로 꼭 확인하세요.\n· 복권은 만 19세 이상만 구매할 수 있어요. 도박 문제 상담 전화 1336",
-      "supportUrl": "https://linkcleaning.github.io/lucky-lotto/privacy.html#contact",
-      "marketingUrl": "https://linkcleaning.github.io/lucky-lotto/"
+      "whatsNew": "· 첫 화면을 더 간단하게 정리했어요. 메모는 접어 두고, 기록 옮기기는 맨 아래 설정 안으로 넣었어요.\n· 일본어를 지원해요."
+    },
+    "ja": {
+      "whatsNew": "日本語に対応しました。「飲んだよ」をLINEで家族に送れます。",
+      "keywords": "服薬,飲み忘れ,お薬,薬,リマインダー,高齢者,シニア,見守り,親,介護,大きい文字,らくらく,LINE,家族,メモ,予定",
+      "promotionalText": "ボタンを押すだけで「飲んだよ」。大きな文字で、親世代でも迷わず使えるお薬チェックアプリです。",
+      "description": "「朝の薬、飲んだっけ？」をなくすための、とてもシンプルなお薬チェックアプリです。\n文字が大きく、ボタンも大きいので、スマホに慣れていない親世代でも迷わず使えます。\n\n■ できること\n・朝・昼・夜のお薬を、ボタン1回でチェック\n・飲んだことを「LINEで家族に送る」ボタンでお知らせ\n・登録した家族（最大4人）にワンタッチで電話\n・お薬の時間に通知でお知らせ\n・病院や集まりの予定を入れて、声で読み上げ\n・話すだけでメモ（声でメモ）\n・文字の大きさを「大きく／ふつう」で切りかえ\n\n■ 安心して使えます\n・会員登録なし、広告なし\n・記録はすべてスマホの中だけに保存され、外部に送信されません\n・スマホを買いかえるときは、記録をファイルに保存して移せます\n\n※このアプリは服薬を自分で記録するための道具です。医師・薬剤師の指示に代わるものではありません。",
+      "supportUrl": "https://linkcleaning.github.io/ttobak/ja/privacy.html",
+      "marketingUrl": "https://linkcleaning.github.io/ttobak/ja/"
     }
   },
-  "screenshots_locale": "ko",
-  "shots": [
-    {
-      "dir": "app/store/ios69",
-      "type": "APP_IPHONE_67"
-    }
-  ],
-  "try": 2,
+  "shots_by_locale": {
+    "ja": [
+      {"dir": "ttobak/_store/ja_ios67", "type": "APP_IPHONE_67"},
+      {"dir": "ttobak/_store/ja_ipad13", "type": "APP_IPAD_PRO_3GEN_129"}
+    ]
+  },
   "appInfo": {
-    "ko": {
-      "name": "행운로또 - QR 당첨확인·번호관리",
-      "subtitle": "산 로또 QR 저장하고 자동 당첨 확인",
-      "privacyPolicyUrl": "https://linkcleaning.github.io/lucky-lotto/privacy.html"
+    "ja": {
+      "name": "のんだよ - 大きな文字のお薬チェック",
+      "subtitle": "家族にLINE・電話もワンタッチ",
+      "privacyPolicyUrl": "https://linkcleaning.github.io/ttobak/ja/privacy.html"
     }
   },
-  "copyright": "2026 linkdole",
-  "categories": {
-    "primary": "UTILITIES",
-    "secondary": "LIFESTYLE"
-  },
-  "review": {
-    "contactFirstName": "Seungwoo",
-    "contactLastName": "Han",
-    "contactPhone": "+82 50-6520-0440",
-    "contactEmail": "0817han@hanmail.net",
-    "demoAccountRequired": false,
-    "notes": "Lucky Lotto (행운로또) is a personal lottery ticket manager for Korea's Lotto 6/45. It does NOT sell lottery tickets, take payments, or offer any real-money or simulated gambling. It is not affiliated with Dong-hang Lottery (the official operator).\n\nCore features (native):\n1. Scan the QR code printed on a paper Lotto ticket (native camera barcode scanner) – the round and numbers are saved on the device.\n2. Automatic result check per round: each line shows how many numbers matched and the prize rank; a summary table shows ranks 1–5.\n3. Local notification after the Saturday draw for rounds the user has saved (scheduled on-device, no server).\n4. Past winning numbers list (public data, downloaded as a static JSON file).\n5. Optional number generator weighted by numbers meaningful to the user (birthdays, car plate), with haptics and native share sheet. The slot-machine style reel animation is purely decorative: there are no coins, bets, credits, payouts or rewards of any kind — the reels simply stop on the generated lottery numbers.\n6. Number statistics for all past draws (frequency, overdue numbers, odd/even and range distribution) – shown as reference only, with a note that past results do not predict future draws.\n7. Three generation modes: spread (5 lines covering 30 distinct numbers), plain random, and a \"wheel\" (covering design) that guarantees a 3-match line if 3 of the user's 8–10 chosen numbers are drawn. The app states in each place that none of these raises the odds of a line.\n8. \"Just for fun\" daily luck card – clearly labeled as entertainment; the app states that every number has the same odds.\n\nHow to test without a real ticket:\n- Open https://linkcleaning.github.io/lucky-lotto/store/review-qr.html on another screen.\n- In the app tap \"산 로또 QR 찍고 당첨 확인\" (Scan ticket QR) and scan a sample code.\n  · Round 1247 sample: shows the result immediately (5th and 4th prize lines).\n  · \"Upcoming draw\" sample (the page always shows the next round): saved as \"before draw\"; a notification is scheduled for after the draw.\n- You can also use \"사진에서 불러오기\" (load from photo) or \"용지 번호 직접 입력\" (manual entry).\n\nPrivacy: no account, no tracking, no analytics, no ads. All data is stored only on the device. Camera is used only to read the ticket QR.\nResponsible play: the app shows that lottery purchase is limited to ages 19+ in Korea and shows the national problem-gambling helpline (1336)."
-  }
+  "add_territories": ["JPN"],
+  "try": 3
 }
