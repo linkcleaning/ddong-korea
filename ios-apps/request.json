@@ -1,13 +1,13 @@
 {
   "_설명": "이 파일을 바꿔서 올리면 아래 앱을 아이폰용으로 빌드해요. upload가 true면 TestFlight(App Store Connect)까지 올려요.",
   "repo": "linkdole/linkdole.github.io",
-  "ref": "gyeot-app",
-  "name": "곁",
-  "name_en": "Gyeot",
-  "bundle": "kr.linkdole.gyeot",
+  "ref": "kkiri-app",
+  "name": "끼리",
+  "name_en": "Kkiri",
+  "bundle": "kr.linkdole.kkiri",
   "project": "ios/App/App.xcodeproj",
   "scheme": "App",
-  "version": "5.0",
+  "version": "6.0",
   "upload": true,
   "try": 1,
   "runner": "macos-15-intel"
