@@ -1,7 +1,8 @@
 name: 다른 앱 안드로이드 빌드
 
 # android-apps/request.json 을 바꿔서 올리면 그 앱의 Google Play 업로드 파일(.aab)을 만들어요.
-# 결과(.aab, 기록)는 android-apps-out 브랜치에 생겨요.
+# apk 를 true 로 두면 폰에 바로 까는 .apk 도 함께 만들어요.
+# 결과(.aab, .apk, 기록)는 android-apps-out 브랜치에 생겨요.
 on:
   push:
     branches: [main]
@@ -34,6 +35,7 @@ jobs:
           r = json.load(open('android-apps/request.json'))
           for k in ['repo', 'ref', 'name', 'vault', 'package', 'version']:
               print(f"{k}={r[k]}")
+          print(f"apk={'1' if r.get('apk') else '0'}")
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -82,6 +84,16 @@ jobs:
           AAB=$(ls app/build/outputs/bundle/release/*.aab | head -1)
           cp "$AAB" "$OUT/${{ steps.req.outputs.vault }}-${{ steps.req.outputs.version }}-$CODE.aab"
           keytool -list -v -keystore "$KS_FILE" -storepass "$KS_PASS" -alias "$KS_ALIAS" | grep -E "SHA256|SHA1" > "$OUT/upload-key-fingerprint.txt" || true
+          # 스토어를 거치지 않고 폰에 바로 까는 파일 (request.json 의 apk 가 true 일 때)
+          if [ "${{ steps.req.outputs.apk }}" = 1 ]; then
+            ./gradlew --no-daemon assembleRelease \
+              -PappVersionCode=$CODE -PappVersionName="${{ steps.req.outputs.version }}" \
+              -Pandroid.injected.signing.store.file="$KS_FILE" \
+              -Pandroid.injected.signing.store.password="$KS_PASS" \
+              -Pandroid.injected.signing.key.alias="$KS_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KS_PASS" >> "$OUT/gradle.log" 2>&1 || { tail -n 80 "$OUT/gradle.log"; exit 1; }
+            cp "$(ls app/build/outputs/apk/release/*.apk | head -1)" "$OUT/${{ steps.req.outputs.vault }}.apk"
+          fi
           ls -la "$OUT"
 
       - name: 새 업로드 키면 보관함 저장
