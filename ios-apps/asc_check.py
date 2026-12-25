@@ -40,6 +40,21 @@ def main():
         r = s.post(f'{API}/bundleIds', data=json.dumps(body), timeout=60)
         lines.append(f'번들 ID {BUNDLE}: 새로 등록 ({r.status_code}) {r.text[:300] if r.status_code >= 400 else ""}')
 
+    # 푸시 알림을 쓰는 앱이면(request.json 의 "push": true) 번들 ID에 기능을 켜요
+    if os.environ.get('WANT_PUSH') == '1':
+        r = s.get(f'{API}/bundleIds', params={'filter[identifier]': BUNDLE, 'limit': 20}, timeout=60)
+        ids = [b['id'] for b in r.json()['data'] if b['attributes']['identifier'] == BUNDLE]
+        if ids:
+            r = s.get(f'{API}/bundleIds/{ids[0]}/bundleIdCapabilities', timeout=60)
+            have = [c['attributes']['capabilityType'] for c in r.json().get('data', [])]
+            if 'PUSH_NOTIFICATIONS' in have:
+                lines.append('푸시 알림 기능: 이미 켜짐')
+            else:
+                body = {'data': {'type': 'bundleIdCapabilities', 'attributes': {'capabilityType': 'PUSH_NOTIFICATIONS'},
+                                 'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': ids[0]}}}}}
+                r = s.post(f'{API}/bundleIdCapabilities', data=json.dumps(body), timeout=60)
+                lines.append(f'푸시 알림 기능: 켜기 ({r.status_code}) {r.text[:300] if r.status_code >= 400 else ""}')
+
     r = s.get(f'{API}/apps', params={'filter[bundleId]': BUNDLE, 'limit': 5}, timeout=60)
     r.raise_for_status()
     apps = r.json()['data']

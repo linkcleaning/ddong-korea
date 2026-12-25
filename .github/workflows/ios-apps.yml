@@ -34,6 +34,7 @@ jobs:
           pip install --quiet pyjwt cryptography requests
           export BUNDLE_ID=$(python3 -c "import json; print(json.load(open('ios-apps/request.json'))['bundle'])")
           export APP_NAME_EN=$(python3 -c "import json; print(json.load(open('ios-apps/request.json'))['name_en'])")
+          export WANT_PUSH=$(python3 -c "import json; print('1' if json.load(open('ios-apps/request.json')).get('push') else '0')")
           python3 ios-apps/asc_check.py
   build:
     needs: prep
@@ -59,6 +60,7 @@ jobs:
           for k in ['repo', 'ref', 'name', 'name_en', 'bundle', 'project', 'scheme', 'version']:
               print(f"{k}={r[k]}")
           print(f"upload={'1' if r.get('upload') else '0'}")
+          print(f"push={'1' if r.get('push') else '0'}")
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -92,6 +94,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           BUNDLE_ID: ${{ steps.req.outputs.bundle }}
           APP_NAME_EN: ${{ steps.req.outputs.name_en }}
+          WANT_PUSH: ${{ steps.req.outputs.push }}
           STATUS_FILE: ${{ github.workspace }}/_logs/asc-status.txt
         run: |
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
@@ -141,6 +144,12 @@ jobs:
             > "$LOGS/archive.log" 2>&1 || true
           grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" "$LOGS/archive.log" | sort -u | head -40
           test -d "$RUNNER_TEMP/App.xcarchive"
+          # 푸시를 쓰는 앱: 서명 없이 만든 묶음에 권한 목록을 임시로 붙여 두면, 아래 내보내기가 정식 서명에 그대로 옮겨요
+          ENT=ios/App/App/App.entitlements
+          if [ "${{ steps.req.outputs.push }}" = "1" ]; then
+            for f in "$RUNNER_TEMP"/App.xcarchive/Products/Applications/*.app/Frameworks/*; do [ -e "$f" ] && codesign --force --sign - "$f"; done
+            codesign --force --sign - --entitlements "$ENT" "$RUNNER_TEMP"/App.xcarchive/Products/Applications/*.app
+          fi
 
       - name: App Store Connect에 올리기
         if: steps.req.outputs.upload == '1' && steps.asc.outputs.app_exists == '1'
@@ -162,6 +171,17 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
+          if [ "${{ steps.req.outputs.push }}" = "1" ]; then
+            # 올리기 전에 한 번 내보내 보고, 푸시 권한이 정식 서명에 들어갔는지 확인해요
+            sed 's#<string>upload</string>#<string>export</string>#' "$RUNNER_TEMP/ExportOptions.plist" > "$RUNNER_TEMP/Check.plist"
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/Check.plist" -exportPath "$RUNNER_TEMP/check" \
+              -allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOGS/check.log" 2>&1 || true
+            (cd "$RUNNER_TEMP/check" && unzip -q ./*.ipa) || true
+            codesign -d --entitlements - --xml "$RUNNER_TEMP"/check/Payload/*.app 2>/dev/null | plutil -convert xml1 -o "$LOGS/entitlements.txt" - || true
+            cat "$LOGS/entitlements.txt" || true
+            tail -n 30 "$LOGS/check.log" > "$LOGS/check-tail.log"; rm "$LOGS/check.log"
+            grep -A1 aps-environment "$LOGS/entitlements.txt" | grep -q production || { echo "푸시 권한이 빠졌어요"; rm -f "$KEY"; exit 1; }
+          fi
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
