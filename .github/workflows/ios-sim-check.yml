@@ -1,0 +1,63 @@
+# 아이폰 앱을 가상 아이폰에서 켜 보기만 해요 (올리기·제출 없음)
+name: 아이폰 앱 실행 확인 (가상 기기)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ios-sim-check.yml']
+  workflow_dispatch:
+jobs:
+  sim:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: linkcleaning/linkcleaning.github.io
+          ref: yaong-app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - run: npm ci && npm run build && npx cap sync ios
+      - name: 켜 보기
+        env:
+          B: com.linkclean.yaong
+        run: |
+          mkdir -p out
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[(rt,x) for rt,l in d.items() if 'iOS' in rt for x in l if 'iPhone' in x['name'] and 'Pro' in x['name']]
+          c.sort(key=lambda t:(t[0],t[1]['name']))
+          print(c[-1][1]['udid'])")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination "id=$UDID" -derivedDataPath b CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD"
+          APP=$(ls -d b/Build/Products/Release-iphonesimulator/*.app | head -1)
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
+          sleep 60
+          xcrun simctl install "$UDID" "$APP"
+          for L in ko ja; do
+            R=$([ $L = ko ] && echo ko_KR || echo ja_JP)
+            xcrun simctl terminate "$UDID" $B || true
+            xcrun simctl launch "$UDID" $B -AppleLanguages "($L)" -AppleLocale $R
+            for t in 20 40 60; do
+              sleep 20
+              xcrun simctl io "$UDID" screenshot --type=jpeg "out/$L-$t.jpg"
+              xcrun simctl spawn "$UDID" launchctl list | grep $B | sed "s/^/$L $t s 살아 있음: /" | tee -a out/alive.txt || echo "$L $t s 꺼짐" | tee -a out/alive.txt
+            done
+          done
+          cp ~/Library/Logs/DiagnosticReports/App* out/ 2>/dev/null || true
+          ls out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sim-${{ matrix.runner }}
+          path: out
