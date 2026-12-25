@@ -1,0 +1,4 @@
+앱: 야옹 비행 (com.linkclean.yaong) 버전 1.0.0 / versionCode 1008
+결과: success
+실행 번호: 8 / 커밋: 03386c80d40914562eb6f67d8f9341a20ded5634
+Fri Dec 25 00:14:12 UTC 2026
