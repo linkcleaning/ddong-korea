@@ -16,8 +16,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 맥이 꽉 차도 번들 ID 등록은 먼저 되게, 어느 맥에서 돌릴지(request.json 의 runner)도 여기서 읽음
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.r.outputs.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: FSK86ATHXN
+          ASC_ISSUER_ID: 22266a72-f903-4eb4-8c12-3dc10d6f28fe
+          STATUS_FILE: ${{ runner.temp }}/asc-status.txt
+        run: |
+          python3 -c "import json; r=json.load(open('ios-apps/request.json')); print('runner='+r.get('runner','macos-26'))" >> "$GITHUB_OUTPUT"
+          pip install --quiet pyjwt cryptography requests
+          export BUNDLE_ID=$(python3 -c "import json; print(json.load(open('ios-apps/request.json'))['bundle'])")
+          export APP_NAME_EN=$(python3 -c "import json; print(json.load(open('ios-apps/request.json'))['name_en'])")
+          python3 ios-apps/asc_check.py
   build:
-    runs-on: macos-26
+    needs: prep
+    runs-on: ${{ needs.prep.outputs.runner }}
     timeout-minutes: 75
     permissions:
       contents: write
