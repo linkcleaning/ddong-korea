@@ -27,7 +27,8 @@ jobs:
       - name: 앱 저장소 받기 (스크린샷)
         run: |
           REPO=$(python3 -c "import json;print(json.load(open('ios-apps/prepare.json'))['repo'])")
-          git clone --depth 1 "https://github.com/$REPO.git" app
+          REF=$(python3 -c "import json;print(json.load(open('ios-apps/prepare.json')).get('ref','main'))")
+          git clone --depth 1 -b "$REF" "https://github.com/$REPO.git" app
       - name: 준비하기
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
