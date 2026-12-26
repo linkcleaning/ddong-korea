@@ -1,0 +1,4 @@
+앱: 안심체크 3분 (com.linkdole.ansimcheck) 버전 1.0.0 / versionCode 1025
+결과: success
+실행 번호: 25 / 커밋: be44cf5e9653d89730fd715cb071b2833e611b1b
+Sat Dec 26 08:18:20 UTC 2026
