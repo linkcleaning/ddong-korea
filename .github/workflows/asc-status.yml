@@ -1,6 +1,10 @@
 name: 앱스토어 상태 보기 (읽기 전용)
 on:
   workflow_dispatch:
+    inputs:
+      app_id:
+        description: 앱 ID (비우면 장실)
+        required: false
 jobs:
   status:
     runs-on: ubuntu-latest
@@ -9,6 +13,7 @@ jobs:
     env:
       ASC_KEY_ID: FSK86ATHXN
       ASC_ISSUER_ID: 22266a72-f903-4eb4-8c12-3dc10d6f28fe
+      APP_ID: ${{ inputs.app_id || '6822303047' }}
     steps:
       - uses: actions/checkout@v4
       - name: 상태 읽기
