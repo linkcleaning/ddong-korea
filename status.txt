@@ -1,0 +1,4 @@
+앱: 끼리 (kr.linkdole.kkiri) 버전 7.5 / versionCode 1026
+결과: success
+실행 번호: 26 / 커밋: 968237a9815253fc008b9fd51163d11e6e439bfc
+Sat Dec 26 09:53:15 UTC 2026
