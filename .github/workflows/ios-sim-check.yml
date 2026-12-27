@@ -48,8 +48,8 @@ jobs:
             R=$([ $L = ko ] && echo ko_KR || echo ja_JP)
             xcrun simctl terminate "$UDID" $B || true
             xcrun simctl launch "$UDID" $B -AppleLanguages "($L)" -AppleLocale $R
-            for t in 20 40 60 80 100 120 140 160; do
-              sleep 20
+            for t in 60 120 180; do
+              sleep 60
               xcrun simctl io "$UDID" screenshot --type=jpeg "out/$L-$t.jpg"
               xcrun simctl spawn "$UDID" launchctl list | grep $B | sed "s/^/$L $t s 살아 있음: /" | tee -a out/alive.txt || echo "$L $t s 꺼짐" | tee -a out/alive.txt
             done
