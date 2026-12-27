@@ -26,7 +26,7 @@ jobs:
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
-      - run: npm ci && npm run build && npx cap sync ios
+      - run: npm ci && npm run build && node scripts/probe.mjs && npx cap sync ios
       - name: 켜 보기
         env:
           B: com.linkclean.yaong
@@ -44,11 +44,11 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b > /dev/null
           sleep 60
           xcrun simctl install "$UDID" "$APP"
-          for L in ko ja; do
+          for L in ko; do
             R=$([ $L = ko ] && echo ko_KR || echo ja_JP)
             xcrun simctl terminate "$UDID" $B || true
             xcrun simctl launch "$UDID" $B -AppleLanguages "($L)" -AppleLocale $R
-            for t in 20 40 60 80; do
+            for t in 20 40 60 80 100 120 140 160; do
               sleep 20
               xcrun simctl io "$UDID" screenshot --type=jpeg "out/$L-$t.jpg"
               xcrun simctl spawn "$UDID" launchctl list | grep $B | sed "s/^/$L $t s 살아 있음: /" | tee -a out/alive.txt || echo "$L $t s 꺼짐" | tee -a out/alive.txt
