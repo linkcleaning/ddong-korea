@@ -3,23 +3,25 @@
   "repo": "linkcleaning/linkcleaning.github.io",
   "ref": "yaong-app",
   "app_id": "6851908588",
-  "version": "1.0.0",
-  "build": 1013,
+  "version": "1.1.0",
+  "build": 1063,
   "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
       "keywords": "집중타이머,공부타이머,뽀모도로,멍때리기,휴식,고양이,비행기,창밖,백색소음,빗소리,힐링,명상,여권,스터디",
-      "promotionalText": "고양이 네 마리 가운데 한 마리와 비행기 창가에 앉아 보세요. 노을이 지고 별이 뜨는 동안 집중하거나, 아무 생각 없이 쉬면 됩니다.",
-      "description": "고양이와 함께 비행기 창가에 앉아 집중하거나 멍때리는 타이머예요.\n\n함께 탈 고양이와 도착할 도시, 비행 시간을 고르고 '이륙하기'를 누르세요. 창밖으로 노을이 지고, 밤하늘에 별이 뜨고, 새벽이 옵니다. 정한 시간이 지나면 도시에 도착해요.\n\n■ 함께 타는 고양이 네 마리\n까망이, 회색이, 뚱이, 하양이. 비행하는 동안 창가를 걸어 다니고, 잠시 멈추면 하품하다가 잠들어요.\n\n■ 집중 또는 멍때리기\n공부나 일에 집중할 때도, 아무것도 하지 않고 쉬고 싶을 때도 쓸 수 있어요.\n\n■ 탑승권과 여권\n도착하면 탑승권이 나와요. 여권에 도장을 찍어 모으고, 탑승권은 이미지로 저장할 수 있어요.\n\n■ 이어서 비행하기\n중간에 내려도 괜찮아요. 온 만큼 색칠된 항공권이 남고, 다음에 그 자리부터 이어서 갈 수 있어요.\n\n■ 배경 소리\n빗소리, 파도, 모닥불, 기내 소리 등을 골라 틀 수 있어요.\n\n■ 가볍게 쓰는 앱\n회원가입, 광고, 결제가 없어요. 기록은 내 휴대폰 안에만 저장되고, 인터넷 없이도 쓸 수 있어요.",
+      "promotionalText": "고양이 한 마리와 비행기 창가에 앉아 세계 41개 도시로 떠나 보세요. 집중하거나 멍때리는 동안 비행기가 날아가고, 도착하면 여권 도장과 도시 스티커가 남습니다.",
+      "description": "고양이와 함께 비행기 창가에 앉아 집중하거나 멍때리는 타이머예요.\n\n함께 탈 고양이와 도착할 도시, 비행 시간을 고르고 '이륙하기'를 누르세요. 창밖으로 노을이 지고, 밤하늘에 별이 뜨고, 새벽이 옵니다. 정한 시간이 지나면 도시에 도착해요.\n\n■ 함께 타는 고양이 네 마리\n까망이, 회색이, 뚱이, 하양이. 비행하는 동안 창밖을 함께 바라보고, 잠시 멈추면 꾸벅꾸벅 졸아요.\n\n■ 세계 41개 도시\n세계지도에서 가고 싶은 도시를 고르세요. 비행 시간은 원하는 만큼 정할 수 있어요.\n\n■ 집중 또는 멍때리기\n공부나 일에 집중할 때도, 아무것도 하지 않고 쉬고 싶을 때도 쓸 수 있어요.\n\n■ 여권 도장과 도시 스티커\n도착하면 고양이 여권에 도장이 찍히고, 그 도시 스티커를 받아요. 스티커는 여행 캐리어에 붙여 꾸밀 수 있어요. 탑승권은 이미지로 저장할 수 있어요.\n\n■ 이어서 비행하기\n중간에 내려도 괜찮아요. 온 만큼 색칠된 항공권이 남고, 다음에 그 자리부터 이어서 갈 수 있어요.\n\n■ 배경 소리\n빗소리, 파도, 기내 소리와 음악 등을 골라 틀 수 있어요.\n\n■ 가볍게 쓰는 앱\n회원가입, 광고, 결제가 없어요. 기록은 내 휴대폰 안에만 저장되고, 인터넷 없이도 쓸 수 있어요.",
       "supportUrl": "https://linkdole.github.io/yaong/privacy.html",
-      "marketingUrl": "https://linkdole.github.io/yaong/"
+      "marketingUrl": "https://linkdole.github.io/yaong/",
+      "whatsNew": "고양이와 떠나는 세계여행이 새로워졌어요.\n\n· 떠날 수 있는 도시가 41곳으로 늘었어요. 세계지도에서 골라 보세요.\n· 첫 화면에 여행 캐리어가 생겼어요. 핸드폰을 기울이거나 손가락으로 밀면 굴러가요.\n· 도시에 도착하면 스티커를 받아요. 「내 스티커북」에서 캐리어에 붙였다 뗐다 할 수 있어요.\n· 고양이마다 여권이 생겼어요. 도착하면 그 지역 자리에 도장이 찍혀요.\n· 고양이가 창밖을 바라보고, 창밖으로 가끔 뜻밖의 손님이 지나가요.\n· 도시의 짧은 이야기와 그 나라 인사말을 볼 수 있어요.\n· 음악과 배경 소리를 더했어요."
     },
     "ja": {
       "keywords": "集中タイマー,勉強タイマー,ポモドーロ,作業用,休憩,ぼーっと,猫,ねこ,飛行機,窓,雨音,環境音,癒し,瞑想,パスポート",
-      "promotionalText": "4匹のねこから1匹を選んで、飛行機の窓辺へ。夕焼けから星空へ変わる景色を眺めながら、集中したり、なにも考えずに休んだりできます。",
-      "description": "ねこと一緒に飛行機の窓辺にすわって、集中したり、ぼーっとしたりするタイマーです。\n\n一緒に乗るねこ、行き先の都市、フライト時間を選んで「離陸する」を押してください。窓の外では夕日が沈み、星が出て、やがて夜明けがやってきます。決めた時間がたつと、都市に到着します。\n\n■ 一緒に乗る4匹のねこ\nクロ、サバ、プク、シロ。フライト中は窓辺を歩きまわり、一時停止するとあくびをして眠ってしまいます。\n\n■ 集中も、ぼーっとも\n勉強や仕事に集中したいときも、なにもせずに休みたいときも使えます。\n\n■ 搭乗券とパスポート\n到着すると搭乗券が出てきます。パスポートにスタンプを集めたり、搭乗券を画像で保存したりできます。\n\n■ 続きからフライト\n途中で降りても大丈夫。進んだ分だけ色のついた搭乗券が残り、次はその続きから乗れます。\n\n■ 環境音\n雨の音、波、たき火、機内の音などから選べます。\n\n■ 気軽に使えます\n会員登録、広告、課金はありません。記録はスマートフォンの中だけに保存され、インターネットがなくても使えます。",
+      "promotionalText": "ねこと一緒に飛行機の窓辺から、世界41都市へ。集中したり、ぼーっとしたりする間に飛行機が進み、到着するとスタンプと都市のステッカーが残ります。",
+      "description": "ねこと一緒に飛行機の窓辺にすわって、集中したり、ぼーっとしたりするタイマーです。\n\n一緒に乗るねこ、行き先の都市、フライト時間を選んで「離陸する」を押してください。窓の外では夕日が沈み、星が出て、やがて夜明けがやってきます。決めた時間がたつと、都市に到着します。\n\n■ 一緒に乗る4匹のねこ\nクロ、サバ、プク、シロ。フライト中は一緒に窓の外をながめ、一時停止するとうとうと眠ってしまいます。\n\n■ 世界41都市\n世界地図から行きたい都市をえらべます。フライト時間は自由に決められます。\n\n■ 集中も、ぼーっとも\n勉強や仕事に集中したいときも、なにもせずに休みたいときも使えます。\n\n■ パスポートのスタンプと都市のステッカー\n到着すると、ねこのパスポートにスタンプが押され、その都市のステッカーがもらえます。ステッカーは旅のスーツケースに貼って楽しめます。搭乗券は画像で保存できます。\n\n■ 続きからフライト\n途中で降りても大丈夫。進んだ分だけ色のついた搭乗券が残り、次はその続きから乗れます。\n\n■ 環境音\n雨の音、波、機内の音、音楽などから選べます。\n\n■ 気軽に使えます\n会員登録、広告、課金はありません。記録はスマートフォンの中だけに保存され、インターネットがなくても使えます。",
       "supportUrl": "https://linkdole.github.io/yaong/ja/privacy.html",
-      "marketingUrl": "https://linkdole.github.io/yaong/ja/"
+      "marketingUrl": "https://linkdole.github.io/yaong/ja/",
+      "whatsNew": "ねこと出かける世界旅行が新しくなりました。\n\n・行き先が41都市に増えました。世界地図からえらべます。\n・最初の画面に旅のスーツケースが登場。スマホを傾けたり、指で押したりすると転がります。\n・都市に到着するとステッカーがもらえます。「マイステッカー帳」からスーツケースに貼ったり、はがしたりできます。\n・ねこごとにパスポートができました。到着すると、その地域のページにスタンプが押されます。\n・ねこが窓の外をながめ、ときどき思いがけないお客さんが通りすぎます。\n・都市の短い紹介と、その国のあいさつが見られます。\n・音楽と環境音を追加しました。"
     }
   },
   "shots_by_locale": {
@@ -36,25 +38,9 @@
       }
     ]
   },
-  "appInfo": {
-    "ko": {
-      "name": "야옹 비행 - 고양이 집중·멍때리기 타이머",
-      "subtitle": "고양이와 창가에 앉아 떠나는 비행",
-      "privacyPolicyUrl": "https://linkdole.github.io/yaong/privacy.html"
-    },
-    "ja": {
-      "name": "にゃんこフライト - 集中とぼーっとのタイマー",
-      "subtitle": "ねこと窓辺にすわって出かけよう",
-      "privacyPolicyUrl": "https://linkdole.github.io/yaong/ja/privacy.html"
-    }
-  },
   "copyright": "2026 linkdole",
-  "categories": {
-    "primary": "PRODUCTIVITY",
-    "secondary": "LIFESTYLE"
-  },
   "review": {
-    "notes": "No login is required. Choose a cat and a city, then tap the take-off button. To see the arrival screen quickly, tap the title on the home screen five times: a 10-second test flight starts. All images, sounds and videos are bundled in the app; no data leaves the device. Notifications are used only once per flight, to tell the user the timer has finished.",
+    "notes": "No login is required. On the first screen, tap the suitcase (yellow Airport sign), choose a cat and check in, pick a city, then tap the take-off button. To see the arrival screen quickly, tap the app title at the top left of the first screen five times: a 10-second test flight starts. The optional button on the first screen uses device tilt only to roll the suitcase. All images, sounds and videos are bundled in the app; no data leaves the device. Notifications are used only once per flight, to tell the user the timer has finished.",
     "demoAccountRequired": false
   },
   "try": 1
