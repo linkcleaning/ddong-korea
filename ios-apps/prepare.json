@@ -1,18 +1,27 @@
 {
-  "_설명": "끼리 앱스토어 제출 준비. 심사 제출은 대표님 허락 뒤에만. 비공개(Unlisted)로 먼저 신청한다.",
-  "repo": "linkdole/linkdole.github.io",
-  "ref": "kkiri-store",
-  "app_id": "6852109312",
-  "version": "9.9",
-  "build": 1069,
-  "release_type": "MANUAL",
+  "_설명": "App Store Connect 새 버전을 제출 직전까지 준비 (제출은 안 함). 바꿔서 올리면 실행돼요.",
+  "repo": "linkcleaning/linkcleaning.github.io",
+  "ref": "yaong-app",
+  "app_id": "6851908588",
+  "version": "1.1.1",
+  "build": 1070,
+  "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
-      "keywords": "가족위치,위치공유,가족지도,자녀위치,부모님,도착알림,등하교,귀가,안심,위치추적,커플,가족앨범,이모티콘",
-      "promotionalText": "초대장 한 장이면 가족이 같은 지도에 모입니다. 회원가입도 광고도 없습니다.",
-      "description": "끼리는 초대받은 사람끼리만 보는 가족 지도입니다.\n\n그룹을 만들고 초대장을 보내면, 받은 사람은 눌러서 들어옵니다. 회원가입, 광고, 결제가 없습니다. 장소도 개수 제한 없이 등록합니다.\n\n■ 지금 어디쯤인지\n가족의 위치와 속도, 배터리, 한곳에 머문 시간이 지도에 보입니다. 얼굴을 누르면 나와의 거리와 걸리는 시간이 나옵니다.\n\n■ 도착하면 알림\n집, 학교, 학원 같은 장소를 등록하면 도착과 출발을 알려 줍니다. 가족마다 받을 알림을 따로 고릅니다.\n\n■ 이모티콘과 한마디\n고양이와 강아지 이모티콘, 짧은 말을 한 번 눌러 보냅니다.\n\n■ 함께 쌓는 기록\n다녀온 동네가 지도에 칠해지고, 장소마다 사진과 메모를 남깁니다.\n\n■ 급할 때 가족에게\nSOS를 누르면 그룹 모두에게 지금 위치를 보냅니다. 경찰이나 소방에 신고하는 기능이 아니므로 위급하면 112나 119에 전화하세요.\n\n■ 내 위치는 내가 정합니다\n위치는 같은 그룹 사람에게만 보입니다. 공유는 설정에서 언제든 끄고, 기록은 직접 지울 수 있습니다. 신고와 차단, 탈퇴도 앱 안에서 합니다.\n\n위치 권한을 '항상'으로 켜면 앱을 닫아도 위치를 공유합니다. 위치를 계속 쓰면 배터리가 더 빨리 닳을 수 있습니다.",
-      "supportUrl": "https://linkdole.github.io/kkiri/privacy.html#report",
-      "marketingUrl": "https://linkdole.github.io/kkiri/"
+      "keywords": "집중타이머,공부타이머,뽀모도로,멍때리기,휴식,고양이,비행기,창밖,백색소음,빗소리,힐링,명상,여권,스터디",
+      "promotionalText": "고양이 한 마리와 비행기 창가에 앉아 세계 41개 도시로 떠나 보세요. 집중하거나 멍때리는 동안 비행기가 날아가고, 도착하면 여권 도장과 도시 스티커가 남습니다.",
+      "description": "고양이와 함께 비행기 창가에 앉아 집중하거나 멍때리는 타이머예요.\n\n함께 탈 고양이와 도착할 도시, 비행 시간을 고르고 '이륙하기'를 누르세요. 창밖으로 노을이 지고, 밤하늘에 별이 뜨고, 새벽이 옵니다. 정한 시간이 지나면 도시에 도착해요.\n\n■ 함께 타는 고양이 네 마리\n까망이, 회색이, 뚱이, 하양이. 비행하는 동안 창밖을 함께 바라보고, 잠시 멈추면 꾸벅꾸벅 졸아요.\n\n■ 세계 41개 도시\n세계지도에서 가고 싶은 도시를 고르세요. 비행 시간은 원하는 만큼 정할 수 있어요.\n\n■ 집중 또는 멍때리기\n공부나 일에 집중할 때도, 아무것도 하지 않고 쉬고 싶을 때도 쓸 수 있어요.\n\n■ 여권 도장과 도시 스티커\n도착하면 고양이 여권에 도장이 찍히고, 그 도시 스티커를 받아요. 스티커는 여행 캐리어에 붙여 꾸밀 수 있어요. 탑승권은 이미지로 저장할 수 있어요.\n\n■ 이어서 비행하기\n중간에 내려도 괜찮아요. 온 만큼 색칠된 항공권이 남고, 다음에 그 자리부터 이어서 갈 수 있어요.\n\n■ 배경 소리\n빗소리, 파도, 기내 소리와 음악 등을 골라 틀 수 있어요.\n\n■ 가볍게 쓰는 앱\n회원가입, 광고, 결제가 없어요. 기록은 내 휴대폰 안에만 저장되고, 인터넷 없이도 쓸 수 있어요.",
+      "supportUrl": "https://linkdole.github.io/yaong/privacy.html",
+      "marketingUrl": "https://linkdole.github.io/yaong/",
+      "whatsNew": "· 앱을 열면 여행 캐리어가 굴러 들어와요. 핸드폰을 좌우로 기울이면 바로 따라 움직여요.\n· 비행 진행 막대의 비행기가 글씨에 겹치지 않게 다듬었어요.\n· 작은 화면 표시를 고쳤어요."
+    },
+    "ja": {
+      "keywords": "集中タイマー,勉強タイマー,ポモドーロ,作業用,休憩,ぼーっと,猫,ねこ,飛行機,窓,雨音,環境音,癒し,瞑想,パスポート",
+      "promotionalText": "ねこと一緒に飛行機の窓辺から、世界41都市へ。集中したり、ぼーっとしたりする間に飛行機が進み、到着するとスタンプと都市のステッカーが残ります。",
+      "description": "ねこと一緒に飛行機の窓辺にすわって、集中したり、ぼーっとしたりするタイマーです。\n\n一緒に乗るねこ、行き先の都市、フライト時間を選んで「離陸する」を押してください。窓の外では夕日が沈み、星が出て、やがて夜明けがやってきます。決めた時間がたつと、都市に到着します。\n\n■ 一緒に乗る4匹のねこ\nクロ、サバ、プク、シロ。フライト中は一緒に窓の外をながめ、一時停止するとうとうと眠ってしまいます。\n\n■ 世界41都市\n世界地図から行きたい都市をえらべます。フライト時間は自由に決められます。\n\n■ 集中も、ぼーっとも\n勉強や仕事に集中したいときも、なにもせずに休みたいときも使えます。\n\n■ パスポートのスタンプと都市のステッカー\n到着すると、ねこのパスポートにスタンプが押され、その都市のステッカーがもらえます。ステッカーは旅のスーツケースに貼って楽しめます。搭乗券は画像で保存できます。\n\n■ 続きからフライト\n途中で降りても大丈夫。進んだ分だけ色のついた搭乗券が残り、次はその続きから乗れます。\n\n■ 環境音\n雨の音、波、機内の音、音楽などから選べます。\n\n■ 気軽に使えます\n会員登録、広告、課金はありません。記録はスマートフォンの中だけに保存され、インターネットがなくても使えます。",
+      "supportUrl": "https://linkdole.github.io/yaong/ja/privacy.html",
+      "marketingUrl": "https://linkdole.github.io/yaong/ja/",
+      "whatsNew": "・アプリを開くと、旅のスーツケースが転がってきます。スマホを左右に傾けると、すぐに動きます。\n・フライトの進み具合を示す飛行機が、文字に重ならないように整えました。\n・ステッカー帳の都市名の表示を直しました。"
     }
   },
   "shots_by_locale": {
@@ -21,26 +30,18 @@
         "dir": "app/store/ko-iphone",
         "type": "APP_IPHONE_67"
       }
+    ],
+    "ja": [
+      {
+        "dir": "app/store/ja-iphone",
+        "type": "APP_IPHONE_67"
+      }
     ]
   },
-  "appInfo": {
-    "ko": {
-      "name": "끼리 - 우리끼리 위치 지도",
-      "subtitle": "초대받은 가족만 보는 지도",
-      "privacyPolicyUrl": "https://linkdole.github.io/kkiri/privacy.html"
-    }
-  },
   "copyright": "2026 linkdole",
-  "categories": {
-    "primary": "SOCIAL_NETWORKING",
-    "secondary": "LIFESTYLE"
-  },
   "review": {
-    "demoAccountRequired": false,
-    "notes": "This app is intended for UNLISTED distribution: a small family shares location inside private, invite-only groups. We will submit the unlisted app request separately.\n\nNO LOGIN IS REQUIRED.\n1) To see the app with sample family members, scroll down on the first screen and tap the last link (\"가상 가족으로 먼저 둘러보기\" = explore with a virtual family), then create a group or enter code JEJU22.\n2) To use the real service, tap \"새 그룹 만들기\" (create a group), tick the consent box and enter any name.\n\nBACKGROUND LOCATION: group members see each other's current location and arrival/departure at registered places while the app is closed. The user turns this on explicitly and can turn it off in Settings (이 그룹에 내 위치 공유) at any time.\n\nUSER CONTENT (short messages, photos): tap a person or a photo, then \"신고·차단\" to report or block. Profanity is masked automatically. Reports reach us at linkdole@naver.com and are handled within 24 hours. The group owner can remove members.\n\nACCOUNT DELETION: Settings > bottom > \"탈퇴하고 모두 지우기\" deletes all of the user's data and the anonymous account.\n\nSOS only notifies the user's own group. It does not contact emergency services, and the app says so on that screen.\n\nNo ads, no purchases, no analytics or tracking.",
-    "contactFirstName": "Seungwoo",
-    "contactLastName": "Han",
-    "contactPhone": "+82-50-6520-0440",
-    "contactEmail": "linkdole@naver.com"
-  }
+    "notes": "No login is required. On the first screen, tap the suitcase (yellow Airport sign), choose a cat and check in, pick a city, then tap the take-off button. To see the arrival screen quickly, tap the app title at the top left of the first screen five times: a 10-second test flight starts. The first screen uses device tilt only to roll the suitcase illustration; tilt data is not stored or sent. All images, sounds and videos are bundled in the app; no data leaves the device. Notifications are used only once per flight, to tell the user the timer has finished.",
+    "demoAccountRequired": false
+  },
+  "try": 1
 }
