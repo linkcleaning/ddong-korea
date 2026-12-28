@@ -163,6 +163,10 @@ def set_extras():
     if not v:
         return
     vid = v['id']
+    # 이미 있던 버전을 다시 쓸 때도 공개 방식이 설정대로인지 맞춘다 (끼리: 비공개 허락 전에 저절로 공개되면 안 됨)
+    if CFG.get('release_type') and v['attributes'].get('releaseType') != CFG['release_type']:
+        call('PATCH', f'/appStoreVersions/{vid}', data=json.dumps({'data': {'type': 'appStoreVersions', 'id': vid, 'attributes': {'releaseType': CFG['release_type']}}}))
+    log('공개 방식:', call('GET', f'/appStoreVersions/{vid}')['data']['attributes'].get('releaseType'))
     if CFG.get('copyright'):
         try:
             call('PATCH', f'/appStoreVersions/{vid}', data=json.dumps({'data': {'type': 'appStoreVersions', 'id': vid, 'attributes': {'copyright': CFG['copyright']}}}))
