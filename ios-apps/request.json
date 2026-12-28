@@ -1,15 +1,14 @@
 {
   "_설명": "이 파일을 바꿔서 올리면 아래 앱을 아이폰용으로 빌드해요. upload가 true면 TestFlight(App Store Connect)까지 올려요.",
-  "repo": "linkdole/linkdole.github.io",
-  "ref": "kkiri-store",
-  "name": "끼리",
-  "name_en": "Kkiri",
-  "bundle": "kr.linkdole.kkiri",
+  "repo": "linkcleaning/linkcleaning.github.io",
+  "ref": "yaong-app",
+  "name": "야옹 비행",
+  "name_en": "Yaong Flight",
+  "bundle": "com.linkclean.yaong",
   "project": "ios/App/App.xcodeproj",
   "scheme": "App",
-  "version": "9.9",
+  "version": "1.1.1",
   "upload": true,
-  "try": 38,
-  "runner": "macos-15-intel",
-  "push": true
+  "try": 20,
+  "runner": "macos-15-intel"
 }
