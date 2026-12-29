@@ -565,7 +565,7 @@ html:not([lang^="ko"]) .flag .st { flex-basis: 100%; padding-left: 26px; }
 /* 내 위치 + 내가 보는 방향(부채꼴, 폰을 돌리면 같이 돎) */
 .user-pos { position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
 .user-pos .user-dot { position: relative; z-index: 1; }
-.user-cone { position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity .3s;
-  background: conic-gradient(from -32deg, rgba(223,35,113,.55) 0deg 64deg, transparent 64deg 360deg);
-  -webkit-mask: radial-gradient(circle, #000 30%, rgba(0,0,0,.6) 55%, transparent 72%); mask: radial-gradient(circle, #000 30%, rgba(0,0,0,.6) 55%, transparent 72%); }
+.user-cone { position: absolute; inset: -22px; border-radius: 50%; opacity: 0; transition: opacity .3s;
+  background: conic-gradient(from -30deg, rgba(223,35,113,.75) 0deg 60deg, transparent 60deg 360deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, rgba(0,0,0,.85) 40%, transparent 70%); mask: radial-gradient(circle, #000 18%, rgba(0,0,0,.85) 40%, transparent 70%); }
 .user-cone.on { opacity: 1; }
