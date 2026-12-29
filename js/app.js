@@ -490,6 +490,7 @@ function renderList() {
 }
 
 // ---------- 지도 ----------
+let heading = null, headingOn = false, headingRaf = 0;
 let map = null, cluster = null, userMarker = null, markerById = new Map(), tileErrors = 0, tilesOk = false;
 const hasLeaflet = () => typeof window.L !== "undefined" && typeof window.L.markerClusterGroup === "function";
 
@@ -531,7 +532,9 @@ function renderMap() {
   });
   cluster.addLayers(markers);
   if (userMarker) userMarker.remove();
-  userMarker = L.marker([state.user.lat, state.user.lng], { icon: L.divIcon({ html: '<div class="user-dot"></div>', className: "", iconSize: [21, 21], iconAnchor: [10, 10] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+  userMarker = L.marker([state.user.lat, state.user.lng], { icon: L.divIcon({ html: '<div class="user-pos"><div class="user-cone"></div><div class="user-dot"></div></div>', className: "", iconSize: [64, 64], iconAnchor: [32, 32] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+  applyHeading();
+  startHeading(false);
   if (!$("#map-fallback").hidden) renderFallback();
 }
 
@@ -827,7 +830,7 @@ function renderGuide() {
       ${contactCard()}
       ${rateCard()}
     </div>
-    <p class="app-ver">v4</p>
+    <p class="app-ver">v5</p>
     <p class="admin-link"><a href="admin.html">${icon("shield")}${esc(t("guide.admin"))}</a></p></div>`;
 }
 
@@ -1004,7 +1007,40 @@ $("#search-clear").addEventListener("click", () => {
   state.query = ""; $("#search").value = ""; $("#search-clear").hidden = true; $("#search").focus();
   state.shown = PAGE; render();
 });
+// ---------- 내가 보는 방향 (내 위치 점의 부채꼴) ----------
+function applyHeading() {
+  const cone = document.querySelector(".user-cone");
+  if (!cone) return;
+  cone.classList.toggle("on", heading != null);
+  if (heading != null) cone.style.transform = `rotate(${heading}deg)`;
+}
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;           // 아이폰: 북쪽 기준 나침반 값
+  else if (e.absolute && typeof e.alpha === "number") h = 360 - e.alpha;                 // 안드로이드: 절대 방향
+  if (h == null || isNaN(h)) return;
+  const so = (screen.orientation && screen.orientation.angle) || window.orientation || 0;  // 화면을 가로로 돌렸을 때 보정
+  heading = (h + so + 360) % 360;
+  if (!headingRaf) headingRaf = requestAnimationFrame(() => { headingRaf = 0; applyHeading(); });
+}
+// fromTap: 버튼을 눌렀을 때만 아이폰에 '동작 및 방향' 허용을 물어봄 (아이폰은 누를 때만 물을 수 있음)
+function startHeading(fromTap) {
+  if (headingOn) return;
+  const D = window.DeviceOrientationEvent;
+  if (!D) return;
+  const go = () => {
+    headingOn = true;
+    if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", onOrient);
+    else window.addEventListener("deviceorientation", onOrient);
+  };
+  if (typeof D.requestPermission === "function") {
+    if (!fromTap) return;
+    D.requestPermission().then((r) => { if (r === "granted") go(); }).catch(() => {});
+  } else go();
+}
+
 $("#map-locate").addEventListener("click", () => {
+  startHeading(true);
   locate((ok) => {
     mapToast(ok ? t("map.locationFound") : t("map.locationFallback"));
     if (ok && map) map.setView([state.user.lat, state.user.lng], 15);
