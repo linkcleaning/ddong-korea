@@ -39,7 +39,7 @@ jobs:
   build:
     needs: prep
     runs-on: ${{ needs.prep.outputs.runner }}
-    timeout-minutes: 75
+    timeout-minutes: 150
     permissions:
       contents: write
     env:
@@ -182,7 +182,9 @@ jobs:
             tail -n 30 "$LOGS/check.log" > "$LOGS/check-tail.log"; rm "$LOGS/check.log"
             grep -A1 aps-environment "$LOGS/entitlements.txt" | grep -q production || { echo "푸시 권한이 빠졌어요"; rm -f "$KEY"; exit 1; }
           fi
-          xcodebuild -exportArchive \
+          # 애플 서버가 답이 없으면 15분 뒤 끊고 다시 올려요 (최대 3번)
+          for n in 1 2 3; do
+            perl -e 'alarm 900; exec @ARGV' xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
             -exportPath "$RUNNER_TEMP/export" \
@@ -190,6 +192,9 @@ jobs:
             -authenticationKeyPath "$KEY" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" > "$LOGS/export.log" 2>&1 || true
+            grep -qE "EXPORT SUCCEEDED|Upload succeeded|Uploaded" "$LOGS/export.log" && break
+            echo "올리기 $n번째 실패"; tail -n 3 "$LOGS/export.log"; pkill -f exportArchive || true; sleep 20
+          done
           tail -n 40 "$LOGS/export.log"
           rm -f "$KEY"
           grep -qE "EXPORT SUCCEEDED|Upload succeeded|Uploaded" "$LOGS/export.log"
