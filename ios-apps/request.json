@@ -9,6 +9,6 @@
   "scheme": "App",
   "version": "1.2.0",
   "upload": true,
-  "try": 23,
+  "try": 24,
   "runner": "macos-15-intel"
 }
