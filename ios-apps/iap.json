@@ -7,9 +7,9 @@
   "base": "KOR",
   "prices": {"KOR": 9900, "JPN": 1200},
   "loc": {
-    "ko": ["야옹 비행 평생 이용권", "도시 41곳과 음악 전부를 한 번 구매로 계속 이용"],
-    "ja": ["買い切りプラン", "41都市とすべての音楽がずっと使えます"]
+    "ko": ["야옹 비행 평생 이용권", "모든 도시와 음악을 한 번 구매로 계속 이용"],
+    "ja": ["買い切りプラン", "すべての街と音楽がずっと使えます"]
   },
-  "review_note": "One-time purchase (non-consumable) that unlocks all 41 destination cities and all music tracks. Free users get 10 cities and 15 tracks. To find it: open the sound sheet and tap any track with a lock icon, or tap a locked city. Restore purchase is on the same screen. No login is required.",
+  "review_note": "One-time purchase (non-consumable) that unlocks all destination cities and all music tracks. Free users get 10 cities and 15 tracks. To find it: open the sound sheet and tap any track with a lock icon, or tap a locked city. Restore purchase is on the same screen. No login is required.",
   "shot": "ios-apps/iap/yaong.png"
 }
