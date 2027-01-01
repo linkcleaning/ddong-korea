@@ -1,15 +1,13 @@
 {
   "_설명": "이 파일을 바꿔서 올리면 아래 앱을 아이폰용으로 빌드해요. upload가 true면 TestFlight(App Store Connect)까지 올려요.",
   "repo": "linkcleaning/linkcleaning.github.io",
-  "ref": "yakchaenggim-app",
-  "name": "약챙김",
-  "name_en": "Yakchaenggim",
-  "bundle": "com.linkclean.yakchaenggim",
+  "ref": "yaong-plus",
+  "name": "야옹 비행",
+  "name_en": "Yaong Flight",
+  "bundle": "com.linkclean.yaong",
   "project": "ios/App/App.xcodeproj",
   "scheme": "App",
-  "version": "1.0.1",
-  "upload": false,
-  "sim_lang": "ja",
-  "_메모": "약챙김 일본어 기기 화면 확인용 (업로드 안 함)",
-  "try": 5
+  "version": "1.2.0",
+  "upload": true,
+  "try": 38
 }

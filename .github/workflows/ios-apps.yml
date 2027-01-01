@@ -102,6 +102,7 @@ jobs:
 
       - name: 시뮬레이터에서 실행해 보고 화면 찍기
         continue-on-error: true
+        timeout-minutes: 30
         working-directory: app
         run: |
           set -o pipefail
