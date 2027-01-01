@@ -1,0 +1,11 @@
+✔ Copying web assets from dist to ios/App/App/public in 329.14ms
+✔ Creating capacitor.config.json in ios/App/App in 911.25μs
+✔ copy ios in 360.51ms
+✔ Updating iOS plugins in 5.34ms
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 2 Capacitor plugins for ios:
+       @capacitor/share@9.0.3
+       kkiri-tracker@1.0.0
+✔ update ios in 56.31ms
+[info] Sync finished in 0.437s

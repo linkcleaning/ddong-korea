@@ -1,0 +1,5 @@
+앱: 끼리 (kr.linkdole.kkiri) 버전 18.6 빌드 1094
+결과: success
+업로드 요청: 1 / 앱 있음: 1
+실행 번호: 94 / 커밋: b3a49bcd1fa04bcb830f1a35508faf20bb87cbad
+Fri Jan  1 22:42:35 UTC 2027
