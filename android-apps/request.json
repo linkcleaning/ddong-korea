@@ -6,6 +6,6 @@
   "vault": "ansimcheck",
   "package": "com.linkdole.ansimcheck",
   "version": "1.0.0",
-  "try": 2,
+  "try": 3,
   "apk": true
 }
