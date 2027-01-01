@@ -603,7 +603,7 @@ function renderDrawer() {
       <button type="button" class="d-close press" data-act="close" aria-label="${esc(t("common.close"))}">${icon("x")}</button>
     </div>
     <div class="d-grid2">
-      <div class="d-box box-green">${icon("pin")}<p class="lb">${esc(t("detail.distance"))}</p><p class="v">${esc(tr.mode === "walk" ? tr.walk : tr.drive)} · ${esc(tr.dist)}</p><p class="s">${esc(tr.mode === "walk" ? tr.drive : tr.walk)} ${esc(t("detail.estimate"))}</p></div>
+      <div class="d-box box-green">${icon("pin")}<p class="lb">${esc(state.locStatus === "found" ? t("detail.distance") : t("detail.distanceFallback"))}</p><p class="v">${esc(tr.mode === "walk" ? tr.walk : tr.drive)} · ${esc(tr.dist)}</p><p class="s">${esc(tr.mode === "walk" ? tr.drive : tr.walk)} ${esc(t("detail.estimate"))}</p></div>
       <div class="d-box box-warm">${icon("clock")}<p class="lb">${esc(t("detail.hours"))}</p><p class="v">${esc(x.hours || t("common.unknown"))}</p></div>
     </div>
     ${photoSection(x)}
@@ -830,8 +830,9 @@ function renderGuide() {
       ${contactCard()}
       ${rateCard()}
     </div>
-    <p class="app-ver">v6</p>
-    <p class="admin-link"><a href="admin.html">${icon("shield")}${esc(t("guide.admin"))}</a></p></div>`;
+    <p class="legal-link"><a href="${window.__TOSS ? "https://linkcleaning.github.io/ddong-korea/privacy.html" : "privacy.html"}">${esc(t("guide.privacy"))}</a></p>
+    <p class="app-ver">v7</p>
+    ${window.__TOSS ? "" : `<p class="admin-link"><a href="admin.html">${icon("shield")}${esc(t("guide.admin"))}</a></p>`}</div>`;
 }
 
 // ---------- SOS ----------

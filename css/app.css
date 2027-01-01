@@ -569,3 +569,7 @@ html:not([lang^="ko"]) .flag .st { flex-basis: 100%; padding-left: 26px; }
   background: conic-gradient(from -30deg, rgba(223,35,113,.75) 0deg 60deg, transparent 60deg 360deg);
   -webkit-mask: radial-gradient(circle, #000 18%, rgba(0,0,0,.85) 40%, transparent 70%); mask: radial-gradient(circle, #000 18%, rgba(0,0,0,.85) 40%, transparent 70%); }
 .user-cone.on { opacity: 1; }
+
+/* 개인정보처리방침 링크 */
+.legal-link { margin: 22px 0 0; text-align: center; font-size: 12.5px; }
+.legal-link a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
