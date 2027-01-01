@@ -1,0 +1,58 @@
+name: TWA(PWABuilder) 안드로이드 다시 빌드
+on:
+  push:
+    branches: [main]
+    paths: ['twa/request.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 프로젝트 만들기 (bubblewrap)
+        run: |
+          APP=$(python3 -c "import json;print(json.load(open('twa/request.json'))['app'])")
+          echo "APP=$APP" >> $GITHUB_ENV
+          npm i -g @bubblewrap/cli@latest >/dev/null 2>&1
+          mkdir -p ~/.bubblewrap
+          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          mkdir -p "$RUNNER_TEMP/p" && cp "twa/$APP/twa-manifest.json" "$RUNNER_TEMP/p/"
+          cd "$RUNNER_TEMP/p"
+          yes | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json 2>&1 | tail -30
+          cp -r "$GITHUB_WORKSPACE/twa/$APP/res/." app/src/main/res/
+          ls app/src/main/res | head -40
+          grep -n "resValue\|versionCode\|versionName\|targetSdk\|minSdk" app/build.gradle | head -20
+      - name: 서명 없는 .aab 만들기
+        run: |
+          cd "$RUNNER_TEMP/p"
+          chmod +x gradlew
+          ./gradlew --no-daemon bundleRelease > "$RUNNER_TEMP/gradle.log" 2>&1 || { tail -60 "$RUNNER_TEMP/gradle.log"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/$APP-unsigned.aab"
+          cp twa-manifest.json app/build.gradle app/src/main/AndroidManifest.xml "$RUNNER_TEMP/out/" || true
+      - name: 이름 확인 (언어별 앱 이름)
+        run: |
+          cd "$RUNNER_TEMP/out"
+          curl -sL -o bt.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar bt.jar build-apks --bundle="$APP-unsigned.aab" --output=u.apks --mode=universal
+          unzip -o -q u.apks universal.apk
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt | tail -1)
+          $AAPT dump badging universal.apk | grep -E "package:|application-label|launchable-activity|sdkVersion|targetSdk" > badging.txt
+          cat badging.txt
+          rm -f u.apks universal.apk bt.jar
+      - name: 결과를 twa-out 브랜치에
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/out" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/out"; cd "$RUNNER_TEMP/out"; }
+          tail -80 "$RUNNER_TEMP/gradle.log" > gradle-tail.log 2>/dev/null || true
+          echo "앱 $APP / 결과 ${{ job.status }} / $(date -u)" > status.txt
+          git init -q && git checkout -q -b twa-out
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "TWA 빌드 결과 $APP"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" twa-out

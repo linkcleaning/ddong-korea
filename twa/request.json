@@ -1,0 +1,5 @@
+{
+  "_설명": "PWABuilder로 만든 안드로이드 앱(TWA)을 같은 설정으로 다시 빌드해요. 서명은 하지 않은 .aab가 twa-out 브랜치에 생겨요(서명은 따로).",
+  "app": "yakchaenggim",
+  "try": 1
+}
