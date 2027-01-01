@@ -1,47 +1,29 @@
 {
   "_설명": "App Store Connect 새 버전을 제출 직전까지 준비 (제출은 안 함). 바꿔서 올리면 실행돼요.",
-  "repo": "linkcleaning/linkcleaning.github.io",
-  "ref": "yaong-app",
-  "app_id": "6851908588",
-  "version": "1.1.1",
-  "build": 1070,
+  "repo": "linkcleaning/ddong-korea",
+  "app_id": "6822303047",
+  "version": "1.0.5",
+  "build": 12,
   "release_type": "AFTER_APPROVAL",
   "texts": {
     "ko": {
-      "keywords": "집중타이머,공부타이머,뽀모도로,멍때리기,휴식,고양이,비행기,창밖,백색소음,빗소리,힐링,명상,여권,스터디",
-      "promotionalText": "고양이 한 마리와 비행기 창가에 앉아 세계 41개 도시로 떠나 보세요. 집중하거나 멍때리는 동안 비행기가 날아가고, 도착하면 여권 도장과 도시 스티커가 남습니다.",
-      "description": "고양이와 함께 비행기 창가에 앉아 집중하거나 멍때리는 타이머예요.\n\n함께 탈 고양이와 도착할 도시, 비행 시간을 고르고 '이륙하기'를 누르세요. 창밖으로 노을이 지고, 밤하늘에 별이 뜨고, 새벽이 옵니다. 정한 시간이 지나면 도시에 도착해요.\n\n■ 함께 타는 고양이 네 마리\n까망이, 회색이, 뚱이, 하양이. 비행하는 동안 창밖을 함께 바라보고, 잠시 멈추면 꾸벅꾸벅 졸아요.\n\n■ 세계 41개 도시\n세계지도에서 가고 싶은 도시를 고르세요. 비행 시간은 원하는 만큼 정할 수 있어요.\n\n■ 집중 또는 멍때리기\n공부나 일에 집중할 때도, 아무것도 하지 않고 쉬고 싶을 때도 쓸 수 있어요.\n\n■ 여권 도장과 도시 스티커\n도착하면 고양이 여권에 도장이 찍히고, 그 도시 스티커를 받아요. 스티커는 여행 캐리어에 붙여 꾸밀 수 있어요. 탑승권은 이미지로 저장할 수 있어요.\n\n■ 이어서 비행하기\n중간에 내려도 괜찮아요. 온 만큼 색칠된 항공권이 남고, 다음에 그 자리부터 이어서 갈 수 있어요.\n\n■ 배경 소리\n빗소리, 파도, 기내 소리와 음악 등을 골라 틀 수 있어요.\n\n■ 가볍게 쓰는 앱\n회원가입, 광고, 결제가 없어요. 기록은 내 휴대폰 안에만 저장되고, 인터넷 없이도 쓸 수 있어요.",
-      "supportUrl": "https://linkdole.github.io/yaong/privacy.html",
-      "marketingUrl": "https://linkdole.github.io/yaong/",
-      "whatsNew": "· 앱을 열면 여행 캐리어가 굴러 들어와요. 핸드폰을 좌우로 기울이면 바로 따라 움직여요.\n· 비행 진행 막대의 비행기가 글씨에 겹치지 않게 다듬었어요.\n· 작은 화면 표시를 고쳤어요."
+      "whatsNew": "· 지도에서 '내 위치' 버튼을 누르면 내가 보는 방향이 표시돼요.\n· 이용 안내에 개인정보처리방침 바로가기를 넣었어요.\n· 외국어 화면과 거리 표시를 다듬었어요."
+    },
+    "en-US": {
+      "whatsNew": "· Tap \"My location\" on the map to see which way you're facing.\n· Added a Privacy Policy link in the Guide.\n· Improved translations and distance labels.",
+      "description": "Jangsil finds public toilets across Korea, sorted by distance from where you are.\n\n■ Nearest toilets first\nOpen the app and see the closest restrooms around you, with walking time.\n\n■ Directions in your favorite map app\nStart directions right away in Apple Maps, KakaoMap or Naver Map.\n\n■ Filter what you need\n· Open now / open 24 hours\n· Wheelchair-accessible toilet\n· Baby changing table\n· Emergency bell\n\n■ Details at a glance\nOpening hours, separate men's/women's rooms, number of stalls and the managing office's contact.\n\n■ Emergency SOS\nCall 112 (police) or 119 (fire & ambulance) with one tap, send an emergency text, and check or copy your current location.\n\n■ 4 languages\nEnglish, 中文, 日本語, 한국어\n\n※ Jangsil uses public data from Korea's Ministry of the Interior and Safety and is not affiliated with any government agency. Opening hours may differ on site."
     },
     "ja": {
-      "keywords": "集中タイマー,勉強タイマー,ポモドーロ,作業用,休憩,ぼーっと,猫,ねこ,飛行機,窓,雨音,環境音,癒し,瞑想,パスポート",
-      "promotionalText": "ねこと一緒に飛行機の窓辺から、世界41都市へ。集中したり、ぼーっとしたりする間に飛行機が進み、到着するとスタンプと都市のステッカーが残ります。",
-      "description": "ねこと一緒に飛行機の窓辺にすわって、集中したり、ぼーっとしたりするタイマーです。\n\n一緒に乗るねこ、行き先の都市、フライト時間を選んで「離陸する」を押してください。窓の外では夕日が沈み、星が出て、やがて夜明けがやってきます。決めた時間がたつと、都市に到着します。\n\n■ 一緒に乗る4匹のねこ\nクロ、サバ、プク、シロ。フライト中は一緒に窓の外をながめ、一時停止するとうとうと眠ってしまいます。\n\n■ 世界41都市\n世界地図から行きたい都市をえらべます。フライト時間は自由に決められます。\n\n■ 集中も、ぼーっとも\n勉強や仕事に集中したいときも、なにもせずに休みたいときも使えます。\n\n■ パスポートのスタンプと都市のステッカー\n到着すると、ねこのパスポートにスタンプが押され、その都市のステッカーがもらえます。ステッカーは旅のスーツケースに貼って楽しめます。搭乗券は画像で保存できます。\n\n■ 続きからフライト\n途中で降りても大丈夫。進んだ分だけ色のついた搭乗券が残り、次はその続きから乗れます。\n\n■ 環境音\n雨の音、波、機内の音、音楽などから選べます。\n\n■ 気軽に使えます\n会員登録、広告、課金はありません。記録はスマートフォンの中だけに保存され、インターネットがなくても使えます。",
-      "supportUrl": "https://linkdole.github.io/yaong/ja/privacy.html",
-      "marketingUrl": "https://linkdole.github.io/yaong/ja/",
-      "whatsNew": "・アプリを開くと、旅のスーツケースが転がってきます。スマホを左右に傾けると、すぐに動きます。\n・フライトの進み具合を示す飛行機が、文字に重ならないように整えました。\n・ステッカー帳の都市名の表示を直しました。"
+      "whatsNew": "・地図の「現在地」ボタンを押すと、向いている方向が表示されます。\n・ご利用ガイドにプライバシーポリシーへのリンクを追加しました。\n・外国語の表示と距離の表示を改善しました。",
+      "description": "Jangsil（チャンシル）は、韓国全土の公衆トイレを現在地から近い順に探せるアプリです。\n\n■ 近いトイレから表示\nアプリを開くと、いちばん近いトイレと徒歩の所要時間をすぐに表示します。\n\n■ 好きな地図アプリで道案内\nApple マップ、KakaoMap、Naver マップから選んで、すぐに道案内を始められます。\n\n■ 条件で絞り込み\n· 今利用できる / 24時間開放\n· 車いす対応・多目的トイレ\n· おむつ交換台\n· 非常ベル\n\n■ 詳しい情報\n営業時間、男女別、個室数、管理機関の連絡先をひと目で確認できます。\n\n■ 緊急 SOS\n112（警察）・119（消防・救急）へワンタップで発信、緊急メッセージ送信、現在地の確認・コピーができます。\n\n■ 4か国語対応\n日本語、English、中文、한국어\n\n※ 本アプリは韓国行政安全部の公共データを利用した個人開発アプリで、政府機関とは関係ありません。営業時間は現地の事情により異なる場合があります。"
+    },
+    "zh-Hans": {
+      "whatsNew": "· 在地图上点击“我的位置”即可显示你面对的方向。\n· 在使用指南中添加了隐私政策链接。\n· 改进了外语显示和距离标注。",
+      "description": "Jangsil 按距离远近，帮你找到韩国各地的公共厕所。\n\n■ 最近的厕所优先显示\n打开应用，立即显示最近的厕所和步行时间。\n\n■ 用你喜欢的地图导航\n可选择 Apple 地图、KakaoMap 或 Naver 地图，马上开始导航。\n\n■ 按需筛选\n· 现在可用 / 24小时开放\n· 轮椅无障碍厕所\n· 婴儿换尿布台\n· 紧急呼叫铃\n\n■ 详细信息\n开放时间、男女分开、厕位数量、管理单位联系方式一目了然。\n\n■ 紧急 SOS\n一键拨打 112（警察）、119（消防·急救），发送紧急短信，查看并复制当前位置。\n\n■ 支持4种语言\n中文、English、日本語、한국어\n\n※ 本应用使用韩国行政安全部公开数据，为个人开发，与任何政府机构无关。开放时间可能因现场情况而不同。"
+    },
+    "zh-Hant": {
+      "whatsNew": "· 在地圖上點擊「我的位置」即可顯示你面對的方向。\n· 在使用指南中加入了隱私權政策連結。\n· 改善了外語顯示與距離標示。",
+      "description": "Jangsil 依距離遠近，幫你找到韓國各地的公共廁所。\n\n■ 最近的廁所優先顯示\n打開 App，立即顯示最近的廁所和步行時間。\n\n■ 用你喜歡的地圖導航\n可選擇 Apple 地圖、KakaoMap 或 Naver 地圖，馬上開始導航。\n\n■ 依需求篩選\n· 現在可用 / 24小時開放\n· 輪椅無障礙廁所\n· 嬰兒尿布台\n· 緊急呼叫鈴\n\n■ 詳細資訊\n開放時間、男女分開、廁間數量、管理單位聯絡方式一目了然。\n\n■ 緊急 SOS\n一鍵撥打 112（警察）、119（消防·救護），傳送緊急簡訊，查看並複製目前位置。\n\n■ 支援4種語言\n中文（簡體介面）、English、日本語、한국어\n\n※ 本 App 使用韓國行政安全部公開資料，為個人開發，與任何政府機關無關。開放時間可能因現場情況而不同。"
     }
-  },
-  "shots_by_locale": {
-    "ko": [
-      {
-        "dir": "app/store/ko-iphone",
-        "type": "APP_IPHONE_67"
-      }
-    ],
-    "ja": [
-      {
-        "dir": "app/store/ja-iphone",
-        "type": "APP_IPHONE_67"
-      }
-    ]
-  },
-  "copyright": "2026 linkdole",
-  "review": {
-    "notes": "No login is required. On the first screen, tap the suitcase (yellow Airport sign), choose a cat and check in, pick a city, then tap the take-off button. To see the arrival screen quickly, tap the app title at the top left of the first screen five times: a 10-second test flight starts. The first screen uses device tilt only to roll the suitcase illustration; tilt data is not stored or sent. All images, sounds and videos are bundled in the app; no data leaves the device. Notifications are used only once per flight, to tell the user the timer has finished.",
-    "demoAccountRequired": false
-  },
-  "try": 1
+  }
 }
