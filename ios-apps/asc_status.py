@@ -19,7 +19,7 @@ if vs:
     for l in get(f"/appStoreVersions/{vs[0]['id']}/appStoreVersionLocalizations")['data']:
         a = l['attributes']
         out.append(f"[{a['locale']}] 지원URL={a.get('supportUrl')} 마케팅URL={a.get('marketingUrl')} 키워드={a.get('keywords')}")
-        out.append(f"[{a['locale']}] 설명: " + (a.get('description') or '').replace('\n', ' / ')[:900])
+        out.append(f"[{a['locale']}] 설명: " + (a.get('description') or '').replace('\n', '\\n')[:4000])
 for i in get(f'/apps/{APP}/appInfos')['data']:
     st = i['attributes'].get('appStoreState') or i['attributes'].get('state')
     locs = get(f"/appInfos/{i['id']}/appInfoLocalizations")['data']
