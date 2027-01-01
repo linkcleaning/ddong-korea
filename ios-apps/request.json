@@ -7,8 +7,8 @@
   "bundle": "kr.linkdole.kkiri",
   "project": "ios/App/App.xcodeproj",
   "scheme": "App",
-  "version": "18.5",
+  "version": "18.6",
   "upload": true,
-  "try": 22,
+  "try": 23,
   "push": true
 }
