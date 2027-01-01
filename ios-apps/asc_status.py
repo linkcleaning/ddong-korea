@@ -14,9 +14,16 @@ for v in get(f'/apps/{APP}/appStoreVersions', limit=10)['data']:
     a = v['attributes']
     b = get(f"/appStoreVersions/{v['id']}/build").get('data') or {}
     out.append(f"버전 {a['versionString']} | {a['appStoreState']} | 빌드 {(b.get('attributes') or {}).get('version', '-')} | {a.get('createdDate','')[:10]}")
+vs = get(f'/apps/{APP}/appStoreVersions', limit=1)['data']
+if vs:
+    for l in get(f"/appStoreVersions/{vs[0]['id']}/appStoreVersionLocalizations")['data']:
+        a = l['attributes']
+        out.append(f"[{a['locale']}] 지원URL={a.get('supportUrl')} 마케팅URL={a.get('marketingUrl')} 키워드={a.get('keywords')}")
+        out.append(f"[{a['locale']}] 설명: " + (a.get('description') or '').replace('\n', ' / ')[:900])
 for i in get(f'/apps/{APP}/appInfos')['data']:
     st = i['attributes'].get('appStoreState') or i['attributes'].get('state')
-    names = [f"{l['attributes']['locale']}={l['attributes'].get('name')}" for l in get(f"/appInfos/{i['id']}/appInfoLocalizations")['data']]
+    locs = get(f"/appInfos/{i['id']}/appInfoLocalizations")['data']
+    names = [f"{l['attributes']['locale']}={l['attributes'].get('name')} / 부제={l['attributes'].get('subtitle')} / 개인정보URL={l['attributes'].get('privacyPolicyUrl')}" for l in locs]
     out.append(f"앱 정보 {st}: " + ', '.join(names))
 for r in get(f'/apps/{APP}/customerReviews', sort='-createdDate', limit=10).get('data', []):
     a = r['attributes']; out.append(f"리뷰 {a['rating']}점 {a['createdDate'][:10]} {a.get('title','')} / {a.get('body','')[:150]}")
