@@ -124,6 +124,14 @@ jobs:
           xcrun simctl io "$UDID" screenshot --type=png "$LOGS/sim-1.png"
           sleep 5
           xcrun simctl io "$UDID" screenshot --type=png "$LOGS/sim-2.png"
+          # 다른 언어로도 실행해 보기 (request.json 의 "sim_lang": "ja" 등)
+          SL=$(python3 -c "import json;print(json.load(open('../ios-apps/request.json')).get('sim_lang',''))" || true)
+          if [ -n "$SL" ]; then
+            xcrun simctl terminate "$UDID" "${{ steps.req.outputs.bundle }}" || true
+            xcrun simctl launch "$UDID" "${{ steps.req.outputs.bundle }}" -AppleLanguages "($SL)" -AppleLocale "${SL}_JP"
+            sleep 18
+            xcrun simctl io "$UDID" screenshot --type=png "$LOGS/sim-$SL.png"
+          fi
 
       - name: 앱 만들기 (Archive)
         id: archive
